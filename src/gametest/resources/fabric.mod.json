@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "soundradar-gametest",
+  "name": "SoundRadar game tests",
+  "version": "1.0.0",
+  "environment": "client",
+  "license": "MIT",
+  "entrypoints": {
+    "fabric-client-gametest": [
+      "io.github.naskan0tfound.soundradar.gametest.SoundRadarGameTest"
+    ]
+  },
+  "depends": {
+    "soundradar": "*"
+  }
+}
