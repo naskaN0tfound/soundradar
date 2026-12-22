@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "soundradar",
+  "version": "${version}",
+  "name": "SoundRadar",
+  "description": "Shows the sounds around you as curved indicators on a radar ring around the crosshair, inspired by Fortnite's Visualize Sound Effects. Made for deaf and hard-of-hearing players. Client-side only.",
+  "authors": [
+    "naskaN0tfound"
+  ],
+  "contact": {
+    "homepage": "https://github.com/naskaN0tfound/soundradar",
+    "sources": "https://github.com/naskaN0tfound/soundradar",
+    "issues": "https://github.com/naskaN0tfound/soundradar/issues"
+  },
+  "license": "MIT",
+  "icon": "assets/soundradar/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "io.github.naskan0tfound.soundradar.client.SoundRadarClient"
+    ]
+  },
+  "mixins": [
+    "soundradar.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
