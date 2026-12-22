@@ -19,7 +19,7 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 21
+          java-version: 25
 
       - uses: gradle/actions/setup-gradle@v4
 
@@ -31,6 +31,13 @@ jobs:
             echo "run: ${GITHUB_RUN_ID}  sha: ${GITHUB_SHA}"
             echo "--- yarn versions for 1.21.11 on the Fabric maven"
             curl -s https://maven.fabricmc.net/net/fabricmc/yarn/maven-metadata.xml | grep -o '<version>1\.21\.11[^<]*' | sed 's/<version>//' | tail -8 || true
+            echo "--- loom versions"
+            curl -s https://maven.fabricmc.net/net/fabricmc/fabric-loom/maven-metadata.xml | grep -o '<version>[^<]*' | sed 's/<version>//' | grep -v SNAPSHOT | tail -12 || true
+            for v in $(curl -s https://maven.fabricmc.net/net/fabricmc/fabric-loom/maven-metadata.xml | grep -o '<version>[^<]*' | sed 's/<version>//' | grep -v SNAPSHOT | tail -6); do
+              echo "loom $v jvm: $(curl -s https://maven.fabricmc.net/net/fabricmc/fabric-loom/$v/fabric-loom-$v.module | grep -o '"org.gradle.jvm.version": *[0-9]*' | sort -u | tr '\n' ' ')"
+            done
+            echo "--- java"
+            java -version 2>&1
           } > ci/info.txt
           ./gradlew build --stacktrace --console=plain 2>&1 | tee ci/build.log
 
