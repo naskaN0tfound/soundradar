@@ -1,0 +1,8 @@
+{
+  "gadget.hum": {
+    "sounds": ["custompack:gadget/hum"]
+  },
+  "boss.roar": {
+    "sounds": ["custompack:gadget/hum"]
+  }
+}

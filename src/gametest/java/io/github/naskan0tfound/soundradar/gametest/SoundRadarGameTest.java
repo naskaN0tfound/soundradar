@@ -13,11 +13,14 @@ import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
 import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.gui.screen.option.AccessibilityOptionsScreen;
 import net.minecraft.client.sound.PositionedSoundInstance;
 import net.minecraft.client.sound.SoundInstance;
 import net.minecraft.sound.SoundCategory;
 import net.minecraft.sound.SoundEvent;
 import net.minecraft.sound.SoundEvents;
+import net.minecraft.util.Identifier;
+import net.minecraft.util.math.BlockPos;
 
 /**
  * Starts the real game with the mod and checks the parts a unit test cannot reach: the sound
@@ -37,9 +40,14 @@ public final class SoundRadarGameTest implements FabricClientGameTest {
         });
         menuSoundsHaveNoDirection(context);
         settingsScreens(context);
+        accessibilityMenuLeadsToSettings(context);
         try (TestSingleplayerContext world = context.worldBuilder().create()) {
             world.getClientWorld().waitForChunksRender();
             soundsInTheWorld(context);
+            customResourcePackSounds(context);
+            ownSoundsAreKeptApart(context);
+            manySoundsAtOnce(context);
+            keyAndCommandOpenTheMod(context);
             positionScreen(context);
         }
     }
@@ -145,6 +153,128 @@ public final class SoundRadarGameTest implements FabricClientGameTest {
         context.runOnClient(client -> SoundRadarClient.engine().clear());
     }
 
+    private static void accessibilityMenuLeadsToSettings(ClientGameTestContext context) {
+        context.setScreen(() -> new AccessibilityOptionsScreen(null, MinecraftClient.getInstance().options));
+        context.waitTicks(10);
+        // The button sits at the end of a scrolling list: scroll down to it.
+        context.getInput().scroll(-30);
+        context.waitTicks(5);
+        context.takeScreenshot("accessibility-menu");
+        context.clickScreenButton("soundradar.options.button");
+        context.waitForScreen(SettingsScreen.class);
+        context.setScreen(() -> null);
+        context.waitTicks(2);
+    }
+
+    /** A pack's own sound is shown, in the category the pack asks for or, failing that, a guessed one. */
+    private static void customResourcePackSounds(ClientGameTestContext context) {
+        context.runOnClient(client -> {
+            SoundRadarClient.config().resetToDefaults();
+            SoundRadarClient.engine().clear();
+        });
+        context.waitTicks(2);
+        playCustom(context, "gadget.hum", 4, 0, 0);
+        context.waitTicks(3);
+        context.runOnClient(client -> near(lookup(client, SoundType.MECHANISM), 90f,
+                "a pack sound that the pack files under 'mechanism'"));
+
+        context.runOnClient(client -> SoundRadarClient.engine().clear());
+        playCustom(context, "boss.roar", 0, 0, -5);
+        context.waitTicks(3);
+        context.runOnClient(client -> {
+            RadarEngine engine = SoundRadarClient.engine();
+            RadarEngine.Listener listener = new RadarEngine.Listener();
+            SoundCapture.aim(client, listener);
+            check(engine.layout(SoundRadarClient.config(), listener, RadarClock.now(client)) > 0,
+                    "a pack sound with no rule must still be shown");
+            SoundRadarClient.engine().clear();
+        });
+    }
+
+    /** The player's own noises stay off the radar unless asked for, and then they get their own slot. */
+    private static void ownSoundsAreKeptApart(ClientGameTestContext context) {
+        context.runOnClient(client -> {
+            SoundRadarClient.config().resetToDefaults();
+            SoundRadarClient.config().showOwnSounds = false;
+            SoundRadarClient.engine().clear();
+            BlockPos target = client.player.getBlockPos().add(2, -1, 0);
+            client.interactionManager.breakBlock(target);
+        });
+        context.waitTicks(3);
+        context.runOnClient(client -> check(lookup(client, SoundType.BLOCK_BREAK) == null,
+                "breaking a block yourself must not show while own sounds are off"));
+
+        context.runOnClient(client -> {
+            SoundRadarClient.config().showOwnSounds = true;
+            SoundRadarClient.engine().clear();
+            BlockPos target = client.player.getBlockPos().add(-2, -1, 0);
+            client.interactionManager.breakBlock(target);
+        });
+        context.waitTicks(3);
+        context.runOnClient(client -> {
+            Placement placement = lookup(client, SoundType.BLOCK_BREAK);
+            check(placement != null, "breaking a block yourself should show when own sounds are on");
+            check(placement.indicator.self(), "the player's own sound should be marked as their own");
+            SoundRadarClient.config().resetToDefaults();
+            SoundRadarClient.engine().clear();
+        });
+    }
+
+    /** A burst of hundreds of sounds in one tick must not overflow, lag or crash. */
+    private static void manySoundsAtOnce(ClientGameTestContext context) {
+        SoundEvent[] events = {
+                SoundEvents.ENTITY_ZOMBIE_AMBIENT, SoundEvents.ENTITY_SKELETON_AMBIENT,
+                SoundEvents.ENTITY_COW_AMBIENT, SoundEvents.BLOCK_CHEST_OPEN, SoundEvents.BLOCK_WOODEN_DOOR_OPEN,
+                SoundEvents.ENTITY_ARROW_SHOOT, SoundEvents.BLOCK_WATER_AMBIENT, SoundEvents.BLOCK_LAVA_POP,
+                SoundEvents.ENTITY_ITEM_PICKUP, SoundEvents.ENTITY_GENERIC_EAT.value(),
+                SoundEvents.BLOCK_STONE_BREAK, SoundEvents.BLOCK_GRASS_STEP,
+        };
+        context.runOnClient(client -> {
+            SoundRadarClient.config().resetToDefaults();
+            SoundRadarClient.engine().clear();
+            java.util.Random random = new java.util.Random(42);
+            long start = System.nanoTime();
+            for (int i = 0; i < 400; i++) {
+                double angle = random.nextDouble() * Math.PI * 2;
+                double distance = 2 + random.nextDouble() * 20;
+                double height = (random.nextDouble() - 0.5) * 14;
+                client.world.playSound(client.player, client.player.getX() + Math.cos(angle) * distance,
+                        client.player.getY() + height, client.player.getZ() + Math.sin(angle) * distance,
+                        events[i % events.length], SoundCategory.NEUTRAL, 1.0f, 1.0f, i);
+            }
+            double millis = (System.nanoTime() - start) / 1.0e6;
+            SoundRadarClient.LOGGER.info("[soundradar-test] 400 sounds in one tick took {} ms", millis);
+        });
+        context.waitTicks(2);
+        context.runOnClient(client -> {
+            RadarEngine engine = SoundRadarClient.engine();
+            RadarEngine.Listener listener = new RadarEngine.Listener();
+            SoundCapture.aim(client, listener);
+            int shown = engine.layout(SoundRadarClient.config(), listener, RadarClock.now(client));
+            SoundRadarClient.LOGGER.info("[soundradar-test] {} indicators shown, {} tracked", shown,
+                    engine.activeCount());
+            check(shown > 0 && shown <= SoundRadarClient.config().maxIndicators + 4,
+                    "the visible indicators should be capped, was " + shown);
+        });
+        context.takeScreenshot("hud-many-sounds");
+        context.runOnClient(client -> SoundRadarClient.engine().clear());
+    }
+
+    private static void keyAndCommandOpenTheMod(ClientGameTestContext context) {
+        context.runOnClient(client -> SoundRadarClient.config().enabled = true);
+        context.getInput().pressKey(SoundRadarClient.toggleKey());
+        context.waitTicks(3);
+        context.runOnClient(client -> check(!SoundRadarClient.config().enabled, "the toggle key should turn the radar off"));
+        context.getInput().pressKey(SoundRadarClient.toggleKey());
+        context.waitTicks(3);
+        context.runOnClient(client -> check(SoundRadarClient.config().enabled, "the toggle key should turn the radar on again"));
+
+        context.runOnClient(client -> client.player.networkHandler.sendChatCommand("soundradar"));
+        context.waitForScreen(SettingsScreen.class);
+        context.setScreen(() -> null);
+        context.waitTicks(2);
+    }
+
     private static void positionScreen(ClientGameTestContext context) {
         context.runOnClient(client -> SoundRadarClient.config().offsetY = -60);
         context.setScreen(() -> new PositionScreen(null));
@@ -164,6 +294,10 @@ public final class SoundRadarGameTest implements FabricClientGameTest {
         // The client world plays a sound locally when the player is named as its source.
         context.runOnClient(client -> client.world.playSound(client.player, client.player.getX() + dx,
                 client.player.getY() + dy, client.player.getZ() + dz, sound, category, 1.0f, 1.0f, 1L));
+    }
+
+    private static void playCustom(ClientGameTestContext context, String path, double dx, double dy, double dz) {
+        play(context, SoundEvent.of(Identifier.of("custompack", path)), SoundCategory.BLOCKS, dx, dy, dz);
     }
 
     private static Placement lookup(MinecraftClient client, SoundType type) {
