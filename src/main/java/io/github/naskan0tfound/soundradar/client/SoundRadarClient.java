@@ -78,7 +78,7 @@ public final class SoundRadarClient implements ClientModInitializer {
         KeyBinding.Category category = KeyBinding.Category.create(id("general"));
         toggleKey = KeyBindingHelper.registerKeyBinding(
                 new KeyBinding("key.soundradar.toggle", GLFW.GLFW_KEY_H, category));
-        // Unbound by default: the accessibility menu, Mod Menu and /soundradar all reach settings.
+        // Unbound by default: the accessibility menu and /soundradar both reach the settings.
         settingsKey = KeyBindingHelper.registerKeyBinding(
                 new KeyBinding("key.soundradar.settings", GLFW.GLFW_KEY_UNKNOWN, category));
 

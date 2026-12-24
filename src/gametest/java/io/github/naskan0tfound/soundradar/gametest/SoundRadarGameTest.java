@@ -13,12 +13,17 @@ import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
 import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.gui.Element;
+import net.minecraft.client.gui.ParentElement;
 import net.minecraft.client.gui.screen.option.AccessibilityOptionsScreen;
+import net.minecraft.client.gui.widget.ButtonWidget;
+import net.minecraft.client.input.MouseInput;
 import net.minecraft.client.sound.PositionedSoundInstance;
 import net.minecraft.client.sound.SoundInstance;
 import net.minecraft.sound.SoundCategory;
 import net.minecraft.sound.SoundEvent;
 import net.minecraft.sound.SoundEvents;
+import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.math.BlockPos;
 
@@ -156,14 +161,36 @@ public final class SoundRadarGameTest implements FabricClientGameTest {
     private static void accessibilityMenuLeadsToSettings(ClientGameTestContext context) {
         context.setScreen(() -> new AccessibilityOptionsScreen(null, MinecraftClient.getInstance().options));
         context.waitTicks(10);
-        // The button sits at the end of a scrolling list: scroll down to it.
+        // The button is the last entry of a scrolling list: scroll down so that it can be looked at.
+        context.getInput().setCursorPos(427, 200);
         context.getInput().scroll(-30);
         context.waitTicks(5);
         context.takeScreenshot("accessibility-menu");
-        context.clickScreenButton("soundradar.options.button");
+        // The test framework does not look inside scrolling lists, so find the button and press it.
+        context.runOnClient(client -> {
+            String label = Text.translatable("soundradar.options.button").getString();
+            ButtonWidget button = findButton(client.currentScreen, label);
+            check(button != null, "the accessibility screen should have a SoundRadar button");
+            button.onPress(new MouseInput(0, 0));
+        });
         context.waitForScreen(SettingsScreen.class);
         context.setScreen(() -> null);
         context.waitTicks(2);
+    }
+
+    private static ButtonWidget findButton(Element element, String label) {
+        if (element instanceof ButtonWidget button && label.equals(button.getMessage().getString())) {
+            return button;
+        }
+        if (element instanceof ParentElement parent) {
+            for (Element child : parent.children()) {
+                ButtonWidget found = findButton(child, label);
+                if (found != null) {
+                    return found;
+                }
+            }
+        }
+        return null;
     }
 
     /** A pack's own sound is shown, in the category the pack asks for or, failing that, a guessed one. */
