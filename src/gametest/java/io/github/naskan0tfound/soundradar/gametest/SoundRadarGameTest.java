@@ -29,6 +29,12 @@ public final class SoundRadarGameTest implements FabricClientGameTest {
 
     @Override
     public void runTest(ClientGameTestContext context) {
+        // Software rendering shares the processor with the integrated server, so keep the game light.
+        context.runOnClient(client -> {
+            client.options.getMaxFps().setValue(30);
+            client.options.getViewDistance().setValue(2);
+            client.options.getSimulationDistance().setValue(5);
+        });
         menuSoundsHaveNoDirection(context);
         settingsScreens(context);
         try (TestSingleplayerContext world = context.worldBuilder().create()) {
@@ -152,11 +158,10 @@ public final class SoundRadarGameTest implements FabricClientGameTest {
 
     // ---------------------------------------------------------------- helpers
 
-    /** Plays a sound at an offset from the player, the way the game does for a sound from the server. */
+    /** Plays a sound at an offset from the player, through the same client world call the game uses. */
     private static void play(ClientGameTestContext context, SoundEvent sound, SoundCategory category, double dx,
             double dy, double dz) {
-        // The client world only plays sounds that come from the player's own entity locally, which
-        // is how the game treats the sounds its server sends (they arrive as the player's).
+        // The client world plays a sound locally when the player is named as its source.
         context.runOnClient(client -> client.world.playSound(client.player, client.player.getX() + dx,
                 client.player.getY() + dy, client.player.getZ() + dz, sound, category, 1.0f, 1.0f, 1L));
     }

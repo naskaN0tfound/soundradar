@@ -96,6 +96,7 @@ jobs:
           LIBGL_ALWAYS_SOFTWARE: '1'
           MESA_GL_VERSION_OVERRIDE: '4.6'
           MESA_GLSL_VERSION_OVERRIDE: '460'
+          LP_NUM_THREADS: '2'
         run: |
           mkdir -p ci
           ./gradlew tasks --all --console=plain > ci/all-tasks.txt 2>&1 || true
