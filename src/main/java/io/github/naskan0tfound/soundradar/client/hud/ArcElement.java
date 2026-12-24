@@ -145,27 +145,23 @@ final class ArcElement implements SimpleGuiElementRenderState {
         vertices.vertex(pose, centerX + sin * r, centerY - cos * r).color(color);
     }
 
-    // The four methods below are interface methods that have no name in the Yarn mappings for this
-    // game version, so they carry their intermediary names: comp_4055 is pipeline(), comp_4056 is
-    // textureSetup(), comp_4069 is scissorArea() and comp_4274 is bounds().
-
     @Override
-    public RenderPipeline comp_4055() {
+    public RenderPipeline pipeline() {
         return RenderPipelines.GUI;
     }
 
     @Override
-    public TextureSetup comp_4056() {
+    public TextureSetup textureSetup() {
         return TextureSetup.empty();
     }
 
     @Override
-    public ScreenRect comp_4069() {
+    public ScreenRect scissorArea() {
         return null;
     }
 
     @Override
-    public ScreenRect comp_4274() {
+    public ScreenRect bounds() {
         return bounds;
     }
 }
