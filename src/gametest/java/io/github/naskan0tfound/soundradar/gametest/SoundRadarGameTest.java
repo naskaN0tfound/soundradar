@@ -42,7 +42,7 @@ public final class SoundRadarGameTest implements FabricClientGameTest {
 
     private static void menuSoundsHaveNoDirection(ClientGameTestContext context) {
         context.runOnClient(client -> {
-            SoundInstance click = PositionedSoundInstance.master(SoundEvents.UI_BUTTON_CLICK, 1.0f);
+            SoundInstance click = PositionedSoundInstance.ui(SoundEvents.UI_BUTTON_CLICK, 1.0f);
             check(click.isRelative(), "a menu click should be relative to the listener");
             check(click.getAttenuationType().ordinal() == SoundCapture.ATTENUATION_NONE,
                     "a menu click should have no attenuation (ATTENUATION_NONE is out of date)");
@@ -155,8 +155,10 @@ public final class SoundRadarGameTest implements FabricClientGameTest {
     /** Plays a sound at an offset from the player, the way the game does for a sound from the server. */
     private static void play(ClientGameTestContext context, SoundEvent sound, SoundCategory category, double dx,
             double dy, double dz) {
-        context.runOnClient(client -> client.world.playSound(client.player.getX() + dx, client.player.getY() + dy,
-                client.player.getZ() + dz, sound, category, 1.0f, 1.0f, false, 1L));
+        // The client world only plays sounds that come from the player's own entity locally, which
+        // is how the game treats the sounds its server sends (they arrive as the player's).
+        context.runOnClient(client -> client.world.playSound(client.player, client.player.getX() + dx,
+                client.player.getY() + dy, client.player.getZ() + dz, sound, category, 1.0f, 1.0f, 1L));
     }
 
     private static Placement lookup(MinecraftClient client, SoundType type) {
