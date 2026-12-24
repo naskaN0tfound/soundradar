@@ -200,7 +200,7 @@ public final class SoundRadarGameTest implements FabricClientGameTest {
             SoundRadarClient.engine().clear();
         });
         context.waitTicks(2);
-        playCustom(context, "gadget.hum", 4, 0, 0);
+        playCustom(context, "gadget.hum", -4, 0, 0); // facing south, -X is on the right
         context.waitTicks(3);
         context.runOnClient(client -> near(lookup(client, SoundType.MECHANISM), 90f,
                 "a pack sound that the pack files under 'mechanism'"));
