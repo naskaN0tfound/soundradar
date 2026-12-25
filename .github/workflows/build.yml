@@ -68,6 +68,10 @@ jobs:
           java -version >> ci/info.txt 2>&1
           ./gradlew -Pmc_target=${{ matrix.target }} build --stacktrace --console=plain 2>&1 | tee ci/build.log
           cp fabric-*/build/libs/*.jar ci/jar/
+      - name: List the game and Fabric API classes (for porting)
+        if: always() && matrix.target != '1.21.11'
+        shell: bash
+        run: ./tools/api-dump.sh ci/api 2>&1 | tail -20
       - uses: actions/upload-artifact@v4
         if: always()
         with:

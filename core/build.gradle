@@ -20,6 +20,8 @@ tasks.withType(JavaCompile).configureEach {
 }
 
 dependencies {
+	// The game brings its own Gson; the game modules compile these sources against that one.
+	compileOnly "com.google.code.gson:gson:2.11.0"
 	testImplementation "junit:junit:4.13.2"
 	testImplementation "com.google.code.gson:gson:2.11.0"
 }
