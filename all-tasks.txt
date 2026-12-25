@@ -1,0 +1,133 @@
+Starting a Gradle Daemon (subsequent builds will be faster)
+
+> Configure project :
+Fabric Loom: 1.20.2
+
+Cannot remap modifiers because it does not exist in any of the targets [] or their parents.
+
+> Task :tasks
+Failed to find class (net/minecraft/server/packs/resources/Resource) to add injected interfaces from mod(s) (fabric-resource-loader-v1)
+
+------------------------------------------------------------
+Tasks runnable from root project 'soundradar'
+------------------------------------------------------------
+
+Build tasks
+-----------
+assemble - Assembles the outputs of this project.
+build - Assembles and tests this project.
+buildDependents - Assembles and tests this project and all projects that depend on it.
+buildNeeded - Assembles and tests this project and all projects it depends on.
+classes - Assembles main classes.
+clean - Deletes the build directory.
+gametestClasses - Assembles gametest classes.
+jar - Assembles a jar archive containing the classes of the 'main' feature.
+sourcesJar - Assembles a jar archive containing the main sources.
+testClasses - Assembles test classes.
+
+Build Setup tasks
+-----------------
+init - Initializes a new Gradle build.
+updateDaemonJvm - Generates or updates the Gradle Daemon JVM criteria.
+wrapper - Generates Gradle wrapper files.
+
+Documentation tasks
+-------------------
+javadoc - Generates Javadoc API documentation for the 'main' feature.
+
+Fabric tasks
+------------
+acceptGameTestEula
+configureClientLaunch - Setup the required files to launch the Minecraft client
+configureLaunch - Setup the required files to launch Minecraft
+deleteGameTestRunDir
+downloadAssets - Downloads required game assets for Minecraft.
+downloadRenderDoc
+exportClasspath
+extractRenderDoc
+generateDLIConfig - Generate the DevLaunchInjector config file
+generateLog4jConfig - Generate the log4j config file
+generateRemapClasspath - Generate the remap classpath file
+genSources - Decompile minecraft using the default decompiler.
+genSourcesWithCfr - Decompile minecraft using Cfr.
+genSourcesWithVineflower - Decompile minecraft using Vineflower.
+microsoftLogin - Logs in to Minecraft with a Microsoft account.
+microsoftLogout - Removes the stored Microsoft account.
+migrateClassTweakerMappings - Migrates access widener and class tweaker mappings to a new version.
+migrateGametestMappings - Migrates source code mappings to a new version.
+migrateMappings - Migrates source code mappings to a new version.
+migrateTestMappings - Migrates source code mappings to a new version.
+processIncludeJars
+remapJar - Remaps the built project jar to intermediary mappings.
+remapSourcesJar - Remaps the default sources jar to intermediary mappings.
+runClient - Starts the 'client' run configuration
+runClientGameTest - Starts the 'clientGameTest' run configuration
+runClientRenderDoc
+runServer - Starts the 'server' run configuration
+startRenderDocUI
+
+Help tasks
+----------
+artifactTransforms - Displays the Artifact Transforms that can be executed in root project 'soundradar'.
+buildEnvironment - Displays all buildscript dependencies declared in root project 'soundradar'.
+dependencies - Displays all dependencies declared in root project 'soundradar'.
+dependencyInsight - Displays the insight into a specific dependency in root project 'soundradar'.
+help - Displays a help message.
+javaToolchains - Displays the detected java toolchains.
+outgoingVariants - Displays the outgoing variants of root project 'soundradar'.
+projects - Displays the sub-projects of root project 'soundradar'.
+properties - Displays the properties of root project 'soundradar'.
+resolvableConfigurations - Displays the configurations that can be resolved in root project 'soundradar'.
+tasks - Displays the tasks runnable from root project 'soundradar'.
+
+IDE tasks
+---------
+cleanEclipse - Cleans all Eclipse files.
+eclipse - Generates all Eclipse files.
+genEclipseRuns - Generates Eclipse run configurations for this project.
+ideaSyncTask
+vscode - Generates VSCode launch configurations.
+
+Publishing tasks
+----------------
+publish - Publishes all publications produced by this project.
+publishToMavenLocal - Publishes all Maven publications produced by this project to the local Maven cache.
+
+Verification tasks
+------------------
+check - Runs all checks.
+test - Runs the test suite.
+validateAccessWidener - Validate all the rules in the access widener against the Minecraft jar
+
+Other tasks
+-----------
+cleanEclipseClasspath
+cleanEclipseJdt
+cleanEclipseProject
+compileGametestJava - Compiles gametest Java source.
+compileJava - Compiles main Java source.
+compileTestJava - Compiles test Java source.
+eclipseClasspath - Generates the Eclipse classpath file.
+eclipseJdt - Generates the Eclipse JDT settings file.
+eclipseProject - Generates the Eclipse project file.
+prepareKotlinBuildScriptModel
+processGametestResources - Processes gametest resources.
+processResources - Processes main resources.
+processTestResources - Processes test resources.
+
+Rules
+-----
+Pattern: clean<TaskName>: Cleans the output files of a task.
+Pattern: build<ConfigurationName>: Assembles the artifacts of a configuration.
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798231961194.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/soundradar/soundradar/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.9.4/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 16s
+1 actionable task: 1 executed
