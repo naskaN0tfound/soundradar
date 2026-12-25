@@ -40,6 +40,8 @@ jobs:
             java -version 2>&1
           } > ci/info.txt
           ./gradlew build --stacktrace --console=plain 2>&1 | tee ci/build.log
+          mkdir -p ci/jar
+          cp build/libs/*.jar ci/jar/
 
       - name: Collect test reports
         if: always()
@@ -114,9 +116,11 @@ jobs:
           TASK=$(grep -oiE '^runClient[A-Za-z]*Game[A-Za-z]*' ci/all-tasks.txt | head -1)
           echo "task: ${TASK}" > ci/tasks.txt
           grep -iE 'game' ci/all-tasks.txt >> ci/tasks.txt || true
-          # The software-rendered game and its server share the runner's few processor cores, and now and then the
-          # server is starved for the whole minute that the test framework allows for loading the
-          # world. That one failure (and only that one) is retried; a failed check is never retried.
+          # Loading the world has a one-minute budget of game ticks, and the game and its server advance
+          # in lock step with the (software-rendered) frames. The test turns the costly menu blur off
+          # while loading, which made loading reliable; a timeout there is still retried (and only that
+          # one failure: a failed check is never retried).
+
           for attempt in 1 2 3; do
             # Thread dumps of the game while it runs, to see what the server is waiting for if it stalls.
             (
