@@ -1,0 +1,107 @@
+plugins {
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+	id 'maven-publish'
+}
+
+// Minecraft 26.1 and later ship without obfuscation: the code is written against the game's own
+// (Mojang) names, nothing is remapped, and the jar is built with the plain jar task.
+def target = new Properties()
+rootProject.file("targets/${mc_target}.properties").withInputStream { target.load(it) }
+
+version = "${project.mod_version}+${target.getProperty('minecraft_version')}"
+group = project.maven_group
+
+base {
+	archivesName = project.archives_base_name
+}
+
+repositories {
+	mavenCentral()
+	// Only needed for the optional compatibility run: ./gradlew runClientGameTest -Pwith_sodium_iris=true
+	maven {
+		url = "https://api.modrinth.com/maven"
+		content {
+			includeGroup "maven.modrinth"
+		}
+	}
+}
+
+sourceSets {
+	main {
+		java.srcDir "../core/src/main/java"          // Minecraft-free logic, shared by every version
+		resources.srcDir "../common/resources"       // language file and icons, shared by every version
+	}
+	configureEach {
+		if (name == "gametest") {
+			resources.srcDir "../common/gametest-resources"
+		}
+	}
+}
+
+loom {
+	mods {
+		"soundradar" {
+			sourceSet sourceSets.main
+		}
+	}
+}
+
+// Client game tests: start the real game, open the screens, play sounds and take screenshots.
+// Run with: ./gradlew -Pmc_target=26.2 runClientGameTest   (see README)
+fabricApi {
+	configureTests {
+		createSourceSet = true
+		modId = "soundradar-gametest"
+		enableGameTests = false
+		enableClientGameTests = true
+		eula = true
+	}
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${target.getProperty('minecraft_version')}"
+	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${target.getProperty('fabric_api_version')}"
+
+	// Optional: start the game tests with Sodium and Iris installed next to the mod.
+	if (project.hasProperty("with_sodium_iris")) {
+		["runtimeOnly", "gametestRuntimeOnly"].each { name ->
+			if (configurations.names.contains(name)) {
+				add(name, "maven.modrinth:sodium:${target.getProperty('sodium_version')}")
+				add(name, "maven.modrinth:iris:${target.getProperty('iris_version')}")
+			}
+		}
+	}
+}
+
+processResources {
+	def version = project.version
+	def range = target.getProperty('minecraft_range')
+	inputs.property "version", version
+	inputs.property "minecraft_range", range
+
+	filesMatching("fabric.mod.json") {
+		expand "version": version, "minecraft_range": range
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = Integer.parseInt(target.getProperty('java_release'))
+	it.options.encoding = "UTF-8"
+	it.options.compilerArgs.addAll(["-Xmaxerrs", "1000"])
+}
+
+java {
+	withSourcesJar()
+	sourceCompatibility = JavaVersion.toVersion(target.getProperty('java_release'))
+	targetCompatibility = JavaVersion.toVersion(target.getProperty('java_release'))
+}
+
+jar {
+	def projectName = project.name
+	inputs.property "projectName", projectName
+
+	from("../LICENSE") {
+		rename { "${it}_soundradar" }
+	}
+}

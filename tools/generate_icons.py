@@ -15,7 +15,7 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter
 SIZE = 48
 SCALE = 8
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-OUT = os.path.join(ROOT, "src", "main", "resources", "assets", "soundradar", "textures")
+OUT = os.path.join(ROOT, "common", "resources", "assets", "soundradar", "textures")
 
 
 class Pen:

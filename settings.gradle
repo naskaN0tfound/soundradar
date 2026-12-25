@@ -10,3 +10,20 @@ pluginManagement {
 }
 
 rootProject.name = 'soundradar'
+
+// One build handles one Minecraft target: ./gradlew -Pmc_target=26.2 build
+// The target file (targets/<mc_target>.properties) says which module builds it.
+def mcTarget = providers.gradleProperty('mc_target').getOrElse('1.21.11')
+// -Pmc_target=core builds only the Minecraft-free core (its unit tests), without downloading the game.
+def coreOnly = mcTarget == 'core'
+def targetFile = file("targets/${mcTarget}.properties")
+if (!coreOnly && !targetFile.exists()) {
+	throw new GradleException("Unknown Minecraft target '${mcTarget}'. Known targets: " +
+		file('targets').listFiles().findAll { it.name.endsWith('.properties') }.collect { it.name - '.properties' }.sort().join(', '))
+}
+include 'core'
+if (!coreOnly) {
+	def targetProps = new Properties()
+	targetFile.withInputStream { targetProps.load(it) }
+	include targetProps.getProperty('module')
+}
