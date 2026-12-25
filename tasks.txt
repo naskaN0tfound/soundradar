@@ -1,0 +1,9 @@
+task: runClientGameTest
+gametestClasses - Assembles gametest classes.
+acceptGameTestEula
+deleteGameTestRunDir
+downloadAssets - Downloads required game assets for Minecraft.
+migrateGametestMappings - Migrates source code mappings to a new version.
+runClientGameTest - Starts the 'clientGameTest' run configuration
+compileGametestJava - Compiles gametest Java source.
+processGametestResources - Processes gametest resources.
