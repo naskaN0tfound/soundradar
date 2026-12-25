@@ -165,7 +165,7 @@ Verified, on GitHub Actions with the real game (Java 25, software OpenGL, Minecr
 * **A real GPU, a real sound device, and frame rate.** Nothing was measured on real hardware, and no long play session was run.
 * **Iris with a shader pack**, and Sodium or Iris versions other than the two above.
 * **Moving mobs, minecarts, elytra and jukeboxes** in a real game, and **multiplayer**. The code paths for long sounds and for other players' sounds exist and follow the game's classes, but the game test only plays one-off sounds in a singleplayer world.
-* **The production jar outside the development environment.** The jar is built with remapping, but the game test runs in the development environment; the jar itself has not been launched in a normal launcher.
+* **The production jar outside the development environment.** The jar is built with remapping, but the game test runs in the development environment; the jar itself has not been launched in a normal launcher. What was checked by reading the built jar: the classes and the mixin targets inside them are remapped to the game's intermediary names (for example the sound hook targets `method_4854` of `class_1140`, and the accessors `field_18712`, `field_5455` and `field_51824`), and both mixin configs and `fabric.mod.json` are in place. Loom 1.20 does this inside the class files, so there is no separate refmap file.
 * **Languages other than English**; only `en_us.json` is provided.
 * **Mod Menu**: the mod does not integrate with it (use the accessibility screen, the command or the key).
 * **The look compared with Fortnite**, side by side: the design follows Fortnite's visual language, but it was judged only from screenshots.
