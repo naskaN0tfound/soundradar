@@ -107,14 +107,27 @@ jobs:
           LIBGL_ALWAYS_SOFTWARE: '1'
           MESA_GL_VERSION_OVERRIDE: '4.6'
           MESA_GLSL_VERSION_OVERRIDE: '460'
-          LP_NUM_THREADS: '2'
+          LP_NUM_THREADS: '1'
         run: |
           mkdir -p ci
           ./gradlew tasks --all --console=plain > ci/all-tasks.txt 2>&1 || true
           TASK=$(grep -oiE '^runClient[A-Za-z]*Game[A-Za-z]*' ci/all-tasks.txt | head -1)
           echo "task: ${TASK}" > ci/tasks.txt
           grep -iE 'game' ci/all-tasks.txt >> ci/tasks.txt || true
-          xvfb-run -a -s "-screen 0 1280x720x24" ./gradlew ${{ matrix.gradle_args }} "${TASK}" --stacktrace --console=plain 2>&1 | tee ci/gametest.log
+          # The software-rendered game and its server share the runner's few processor cores, and now and then the
+          # server is starved for the whole minute that the test framework allows for loading the
+          # world. That one failure (and only that one) is retried; a failed check is never retried.
+          for attempt in 1 2 3; do
+            if xvfb-run -a -s "-screen 0 1280x720x24" ./gradlew ${{ matrix.gradle_args }} "${TASK}" --stacktrace --console=plain 2>&1 | tee ci/gametest.log; then
+              break
+            fi
+            if [ "$attempt" -lt 3 ] && grep -q "Timeout loading world" ci/gametest.log; then
+              echo "::warning::the world did not load in time (attempt ${attempt}); trying again"
+              cp ci/gametest.log "ci/gametest-attempt${attempt}.log"
+              continue
+            fi
+            exit 1
+          done
 
       - name: Check that Sodium and Iris were really loaded
         if: matrix.name == 'sodium-iris'

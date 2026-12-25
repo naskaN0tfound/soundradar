@@ -46,7 +46,10 @@ public final class SoundRadarGameTest implements FabricClientGameTest {
         menuSoundsHaveNoDirection(context);
         settingsScreens(context);
         accessibilityMenuLeadsToSettings(context);
+        // While the world loads the server needs every bit of processor time: draw as little as possible.
+        context.runOnClient(client -> client.options.getMaxFps().setValue(10));
         try (TestSingleplayerContext world = context.worldBuilder().create()) {
+            context.runOnClient(client -> client.options.getMaxFps().setValue(30));
             world.getClientWorld().waitForChunksRender();
             soundsInTheWorld(context);
             customResourcePackSounds(context);

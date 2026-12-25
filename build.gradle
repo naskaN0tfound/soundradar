@@ -50,15 +50,13 @@ dependencies {
 	// Unit tests for the Minecraft-free logic in the core package.
 	testImplementation "junit:junit:4.13.2"
 	testImplementation "com.google.code.gson:gson:2.11.0"
-}
 
-// Optional: start the game tests with Sodium and Iris installed next to the mod.
-if (project.hasProperty("with_sodium_iris")) {
-	afterEvaluate {
+	// Optional: start the game tests with Sodium and Iris installed next to the mod.
+	if (project.hasProperty("with_sodium_iris")) {
 		["modLocalRuntime", "gametestModLocalRuntime"].each { name ->
-			if (configurations.findByName(name) != null) {
-				dependencies.add(name, "maven.modrinth:sodium:${project.sodium_version}")
-				dependencies.add(name, "maven.modrinth:iris:${project.iris_version}")
+			if (configurations.names.contains(name)) {
+				add(name, "maven.modrinth:sodium:${project.sodium_version}")
+				add(name, "maven.modrinth:iris:${project.iris_version}")
 			}
 		}
 	}
