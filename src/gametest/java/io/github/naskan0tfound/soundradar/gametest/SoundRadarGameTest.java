@@ -49,7 +49,12 @@ public final class SoundRadarGameTest implements FabricClientGameTest {
         menuSoundsHaveNoDirection(context);
         settingsScreens(context);
         accessibilityMenuLeadsToSettings(context);
+        // The game and its server advance in lock step with the frames. The loading screen's background
+        // blur is by far the costliest thing to draw in software, so it is off while the world loads.
+        int blur = context.computeOnClient(client -> client.options.getMenuBackgroundBlurriness().getValue());
+        context.runOnClient(client -> client.options.getMenuBackgroundBlurriness().setValue(0));
         try (TestSingleplayerContext world = context.worldBuilder().create()) {
+            context.runOnClient(client -> client.options.getMenuBackgroundBlurriness().setValue(blur));
             world.getClientWorld().waitForChunksRender();
             soundsInTheWorld(context);
             customResourcePackSounds(context);
