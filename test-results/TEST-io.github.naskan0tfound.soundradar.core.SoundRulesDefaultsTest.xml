@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.naskan0tfound.soundradar.core.SoundRulesDefaultsTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-25T20:51:32.130Z" hostname="runnervmee2he" time="0.011">
+  <properties/>
+  <testcase name="thePlayerCanBringRainBack" classname="io.github.naskan0tfound.soundradar.core.SoundRulesDefaultsTest" time="0.007"/>
+  <testcase name="aResourcePackCanAlsoOverrideTheDefault" classname="io.github.naskan0tfound.soundradar.core.SoundRulesDefaultsTest" time="0.001"/>
+  <testcase name="rainSplashesAreHiddenByDefault" classname="io.github.naskan0tfound.soundradar.core.SoundRulesDefaultsTest" time="0.001"/>
+  <testcase name="thunderIsStillShown" classname="io.github.naskan0tfound.soundradar.core.SoundRulesDefaultsTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

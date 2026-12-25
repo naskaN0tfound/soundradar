@@ -1,0 +1,33 @@
+run: 51846198848  sha: 7a804060c6cf4991bc9dc2022e170081c3d7bb5c
+--- yarn versions for 1.21.11 on the Fabric maven
+1.21.11-rc2+build.1
+1.21.11-rc3+build.1
+1.21.11+build.1
+1.21.11+build.2
+1.21.11+build.3
+1.21.11+build.4
+1.21.11+build.5
+1.21.11+build.6
+--- loom versions
+1.20.0-alpha.32
+1.19.5
+1.19.6
+1.19.7
+1.20.0-alpha.33
+1.20.0-alpha.34
+1.20.0-alpha.35
+1.20.0-alpha.36
+1.20.0-alpha.37
+1.20.0-alpha.39
+1.20.1
+1.20.2
+loom 1.20.0-alpha.35 jvm: "org.gradle.jvm.version": 25 
+loom 1.20.0-alpha.36 jvm: "org.gradle.jvm.version": 25 
+loom 1.20.0-alpha.37 jvm: "org.gradle.jvm.version": 25 
+loom 1.20.0-alpha.39 jvm: "org.gradle.jvm.version": 25 
+loom 1.20.1 jvm: "org.gradle.jvm.version": 25 
+loom 1.20.2 jvm: "org.gradle.jvm.version": 25 
+--- java
+openjdk version "25.0.5.1" 2026-11-17 LTS
+OpenJDK Runtime Environment Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS)
+OpenJDK 64-Bit Server VM Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS, mixed mode, sharing)
