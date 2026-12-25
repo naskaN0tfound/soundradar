@@ -1,0 +1,9 @@
+
+> Configure project :
+Fabric Loom: 1.20.2
+
+> Task :migrateMappings
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798232427950.json
+
+BUILD SUCCESSFUL in 2s
+1 actionable task: 1 executed
