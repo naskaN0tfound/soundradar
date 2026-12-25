@@ -11,6 +11,7 @@ import io.github.naskan0tfound.soundradar.mixin.EntityTrackingSoundInstanceAcces
 import java.util.Arrays;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.network.ClientPlayerEntity;
+import net.minecraft.entity.Entity;
 import net.minecraft.client.render.Camera;
 import net.minecraft.client.sound.ElytraSoundInstance;
 import net.minecraft.client.sound.EntityTrackingSoundInstance;
@@ -42,7 +43,9 @@ public final class SoundCapture {
     private static final SoundInstance[] TRACKED = new SoundInstance[MAX_TRACKED];
     private static final boolean[] TRACKED_OWN = new boolean[MAX_TRACKED];
     private static final int[] TRACKED_AGE = new int[MAX_TRACKED];
+    private static final String[] TRACKED_ID = new String[MAX_TRACKED];
     private static int trackedCount;
+    private static boolean reportedFailure;
 
     private static final SoundSource[] SOURCES = new SoundSource[SoundCategory.values().length];
     private static final RadarEngine.Listener LISTENER = new RadarEngine.Listener();
@@ -57,8 +60,28 @@ public final class SoundCapture {
     private SoundCapture() {
     }
 
+    /**
+     * The entry point for the sound system mixin. Another mod's odd sound instance (no id, no
+     * category) must never be able to take the game down, so a failure is logged once and dropped.
+     */
+    public static void onSoundPlayedSafely(SoundInstance sound) {
+        try {
+            onSoundPlayed(sound);
+        } catch (RuntimeException failure) {
+            logFailure(failure);
+        }
+    }
+
+    private static void logFailure(RuntimeException failure) {
+        if (!reportedFailure) {
+            reportedFailure = true;
+            SoundRadarClient.LOGGER.error("SoundRadar could not read a sound and skipped it; "
+                    + "further errors of this kind are not logged", failure);
+        }
+    }
+
     /** Called by the sound system mixin after the game has handled a play request. */
-    public static void onSoundPlayed(SoundInstance sound) {
+    static void onSoundPlayed(SoundInstance sound) {
         MinecraftClient client = MinecraftClient.getInstance();
         if (!client.isOnThread() || client.world == null || client.player == null) {
             return;
@@ -73,10 +96,11 @@ public final class SoundCapture {
         boolean own = OwnActions.active() || isFromPlayer(client.player, sound);
         boolean continuing = sound instanceof TickableSoundInstance || sound.isRepeatable()
                 || sound.getCategory() == SoundCategory.RECORDS;
+        String id = sound.getId().toString();
         if (continuing) {
-            track(sound, own);
+            track(sound, own, id);
         }
-        report(client, sound, resolved, own, continuing ? sound : null);
+        report(client, sound, id, resolved, own, continuing ? sound : null);
     }
 
     static void tick(MinecraftClient client) {
@@ -103,9 +127,15 @@ public final class SoundCapture {
             if (!isPositional(sound)) {
                 continue;
             }
-            Sound resolved = resolve(client, sound);
-            if (resolved != null) {
-                report(client, sound, resolved, TRACKED_OWN[i] || isFromPlayer(client.player, sound), sound);
+            try {
+                Sound resolved = resolve(client, sound);
+                if (resolved != null) {
+                    report(client, sound, TRACKED_ID[i], resolved,
+                            TRACKED_OWN[i] || isFromPlayer(client.player, sound), sound);
+                }
+            } catch (RuntimeException failure) {
+                logFailure(failure);
+                untrack(i);
             }
         }
     }
@@ -116,6 +146,7 @@ public final class SoundCapture {
 
     private static void clear() {
         Arrays.fill(TRACKED, null);
+        Arrays.fill(TRACKED_ID, null);
         trackedCount = 0;
         SoundRadarClient.engine().clear();
     }
@@ -147,27 +178,37 @@ public final class SoundCapture {
         if (sound instanceof ElytraSoundInstance) {
             return true;
         }
+        Entity vehicle = player.getVehicle();
         if (sound instanceof EntityTrackingSoundInstance) {
-            return ((EntityTrackingSoundInstanceAccessor) sound).soundradar$getEntity() == player;
+            Entity source = ((EntityTrackingSoundInstanceAccessor) sound).soundradar$getEntity();
+            return source == player || vehicle != null && source == vehicle;
+        }
+        // A horse's hooves, a boat's paddles and a minecart's wheels sound from the mount's own spot.
+        if (vehicle != null && isAt(sound, vehicle.getX(), vehicle.getY(), vehicle.getZ())) {
+            return true;
         }
         if (sound.getCategory() != SoundCategory.PLAYERS) {
             return false;
         }
-        double dx = sound.getX() - player.getX();
-        double dy = sound.getY() - player.getY();
-        double dz = sound.getZ() - player.getZ();
+        return isAt(sound, player.getX(), player.getY(), player.getZ());
+    }
+
+    private static boolean isAt(SoundInstance sound, double x, double y, double z) {
+        double dx = sound.getX() - x;
+        double dy = sound.getY() - y;
+        double dz = sound.getZ() - z;
         return dx * dx + dy * dy + dz * dz < OWN_POSITION_RADIUS * OWN_POSITION_RADIUS;
     }
 
-    private static void report(MinecraftClient client, SoundInstance sound, Sound resolved, boolean own,
-            Object source) {
+    private static void report(MinecraftClient client, SoundInstance sound, String id, Sound resolved,
+            boolean own, Object source) {
         RadarConfig config = SoundRadarClient.config();
         if (!config.enabled) {
             return;
         }
         SoundCategory category = sound.getCategory();
         SoundRules.Result result = SoundRadarClient.rules()
-                .classify(sound.getId().toString(), SOURCES[category.ordinal()]);
+                .classify(id, SOURCES[category.ordinal()]);
         SoundType type = result.type();
         if (type == null) {
             return;
@@ -200,7 +241,7 @@ public final class SoundCapture {
         listener.set(pos.x, pos.y, pos.z, camera.getYaw());
     }
 
-    private static void track(SoundInstance sound, boolean own) {
+    private static void track(SoundInstance sound, boolean own, String id) {
         int slot = -1;
         for (int i = 0; i < trackedCount; i++) {
             if (TRACKED[i] == sound) {
@@ -223,6 +264,7 @@ public final class SoundCapture {
         TRACKED[slot] = sound;
         TRACKED_OWN[slot] = own;
         TRACKED_AGE[slot] = 0;
+        TRACKED_ID[slot] = id;
     }
 
     private static void untrack(int index) {
@@ -230,6 +272,8 @@ public final class SoundCapture {
         TRACKED[index] = TRACKED[last];
         TRACKED_OWN[index] = TRACKED_OWN[last];
         TRACKED_AGE[index] = TRACKED_AGE[last];
+        TRACKED_ID[index] = TRACKED_ID[last];
         TRACKED[last] = null;
+        TRACKED_ID[last] = null;
     }
 }

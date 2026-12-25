@@ -21,6 +21,6 @@ abstract class SoundSystemMixin {
     @Inject(method = "play(Lnet/minecraft/client/sound/SoundInstance;)Lnet/minecraft/client/sound/SoundSystem$PlayResult;",
             at = @At("RETURN"))
     private void soundradar$onPlay(SoundInstance sound, CallbackInfoReturnable<?> cir) {
-        SoundCapture.onSoundPlayed(sound);
+        SoundCapture.onSoundPlayedSafely(sound);
     }
 }

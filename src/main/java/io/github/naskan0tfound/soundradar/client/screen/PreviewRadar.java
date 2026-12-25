@@ -23,7 +23,7 @@ final class PreviewRadar {
             new Step(SoundType.FOOTSTEPS, 40f, 7f, 0f, false, false),
             new Step(SoundType.HOSTILE, -120f, 10f, 0f, true, false),
             new Step(SoundType.CHEST, 150f, 4f, 0f, false, false),
-            new Step(SoundType.EXPLOSION, -35f, 18f, 0f, false, false),
+            new Step(SoundType.EXPLOSION, -35f, 12f, 0f, false, false),
             new Step(SoundType.BLOCK_BREAK, 95f, 6f, -7f, false, false),
             new Step(SoundType.PROJECTILE, 10f, 9f, 0f, true, false),
             new Step(SoundType.DOOR, -80f, 5f, 0f, false, false),
@@ -39,7 +39,7 @@ final class PreviewRadar {
             new Step(SoundType.PLAYER, -45f, 8f, 0f, false, false),
             new Step(SoundType.BLOCK_PLACE, 140f, 5f, 0f, false, false),
             new Step(SoundType.ENVIRONMENT, -140f, 14f, 0f, false, false),
-            new Step(SoundType.MUSIC, 55f, 16f, 0f, false, false),
+            new Step(SoundType.MUSIC, 55f, 12f, 0f, false, false),
             new Step(SoundType.OTHER, 0f, 10f, 0f, false, false),
     };
 
@@ -56,7 +56,8 @@ final class PreviewRadar {
     private final RadarEngine engine = new RadarEngine();
     private final RadarRenderer renderer = new RadarRenderer();
     private final RadarEngine.Listener listener = new RadarEngine.Listener();
-    private final RadarConfig shown = new RadarConfig();
+    /** The settings being previewed; only set while drawing. */
+    private RadarConfig shown;
     private final long startNanos = System.nanoTime();
     private double nextStep = 0.0;
     private int index;
@@ -83,12 +84,24 @@ final class PreviewRadar {
      * pixels from the center.
      */
     void draw(DrawContext context, RadarConfig live, float centerX, float centerY, float room) {
-        double now = now();
         // The real settings, with the radar forced on so that the preview works while it is off.
-        shown.copyFrom(live);
-        shown.enabled = true;
-        shown.maxIndicators = Math.max(shown.maxIndicators, 6);
+        // They are borrowed for the length of one draw call, which avoids copying them every frame.
+        boolean wasEnabled = live.enabled;
+        int wasMaxIndicators = live.maxIndicators;
+        live.enabled = true;
+        live.maxIndicators = Math.max(wasMaxIndicators, 6);
+        shown = live;
+        try {
+            drawShown(context, centerX, centerY, room);
+        } finally {
+            live.enabled = wasEnabled;
+            live.maxIndicators = wasMaxIndicators;
+            shown = null;
+        }
+    }
 
+    private void drawShown(DrawContext context, float centerX, float centerY, float room) {
+        double now = now();
         listener.set(0.0, 0.0, 0.0, turning ? (float) (now * TURN_DEGREES_PER_SECOND) : 0f);
         if (nextStep - now > STEP_SECONDS * 3 || now - nextStep > 1.0) {
             nextStep = now;

@@ -17,6 +17,8 @@ import net.minecraft.client.gui.Element;
 import net.minecraft.client.gui.ParentElement;
 import net.minecraft.client.gui.screen.option.AccessibilityOptionsScreen;
 import net.minecraft.client.gui.widget.ButtonWidget;
+import net.minecraft.client.gui.widget.SliderWidget;
+import net.minecraft.client.input.KeyInput;
 import net.minecraft.client.input.MouseInput;
 import net.minecraft.client.sound.PositionedSoundInstance;
 import net.minecraft.client.sound.SoundInstance;
@@ -26,6 +28,7 @@ import net.minecraft.sound.SoundEvents;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.math.BlockPos;
+import org.lwjgl.glfw.GLFW;
 
 /**
  * Starts the real game with the mod and checks the parts a unit test cannot reach: the sound
@@ -75,10 +78,14 @@ public final class SoundRadarGameTest implements FabricClientGameTest {
         context.waitForScreen(SettingsScreen.class);
         context.waitTicks(40);
         context.takeScreenshot("settings-general");
+        slidersMoveWithTheArrowKeys(context, 3);
         for (String tab : new String[] {"appearance", "colors", "sounds"}) {
             context.clickScreenButton("soundradar.tab." + tab);
             context.waitTicks(30);
             context.takeScreenshot("settings-" + tab);
+            if (tab.equals("appearance")) {
+                slidersMoveWithTheArrowKeys(context, 6);
+            }
         }
         context.setScreen(() -> null);
         context.waitTicks(2);
@@ -144,6 +151,15 @@ public final class SoundRadarGameTest implements FabricClientGameTest {
             SoundRadarClient.config().setEnabled(SoundType.DOOR, true);
         });
 
+        // A menu click has no place in the world: it must never reach the radar.
+        context.runOnClient(client -> {
+            SoundRadarClient.engine().clear();
+            client.getSoundManager().play(PositionedSoundInstance.ui(SoundEvents.UI_BUTTON_CLICK, 1.0f));
+        });
+        context.waitTicks(3);
+        context.runOnClient(client -> check(SoundRadarClient.engine().activeCount() == 0,
+                "a menu click has no direction and must not be shown"));
+
         // With the radar off nothing is collected.
         context.runOnClient(client -> {
             SoundRadarClient.engine().clear();
@@ -176,6 +192,36 @@ public final class SoundRadarGameTest implements FabricClientGameTest {
         context.waitForScreen(SettingsScreen.class);
         context.setScreen(() -> null);
         context.waitTicks(2);
+    }
+
+    /** Every slider on the open page must respond to the left and right arrow keys. */
+    private static void slidersMoveWithTheArrowKeys(ClientGameTestContext context, int expected) {
+        context.runOnClient(client -> {
+            java.util.List<SliderWidget> sliders = new java.util.ArrayList<>();
+            collectSliders(client.currentScreen, sliders);
+            check(sliders.size() == expected, "expected " + expected + " sliders on this page, found " + sliders.size());
+            for (SliderWidget slider : sliders) {
+                String before = slider.getMessage().getString();
+                slider.keyPressed(new KeyInput(GLFW.GLFW_KEY_RIGHT, 0, 0));
+                if (before.equals(slider.getMessage().getString())) {
+                    slider.keyPressed(new KeyInput(GLFW.GLFW_KEY_LEFT, 0, 0)); // it was at its maximum
+                }
+                check(!before.equals(slider.getMessage().getString()),
+                        "the arrow keys should move the slider '" + before + "'");
+            }
+            SoundRadarClient.config().resetToDefaults();
+        });
+    }
+
+    private static void collectSliders(Element element, java.util.List<SliderWidget> into) {
+        if (element instanceof SliderWidget slider) {
+            into.add(slider);
+        }
+        if (element instanceof ParentElement parent) {
+            for (Element child : parent.children()) {
+                collectSliders(child, into);
+            }
+        }
     }
 
     private static ButtonWidget findButton(Element element, String label) {

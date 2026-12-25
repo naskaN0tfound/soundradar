@@ -24,6 +24,15 @@ public final class SoundRules {
 
     private final Layer user = new Layer();
     private final Layer pack = new Layer();
+    /**
+     * Built-in rules, below user and pack ones. Rain splashes arrive about once per tick all around
+     * the player and would drown out everything else, so they are hidden unless the player asks.
+     */
+    private final Layer defaults = new Layer();
+
+    public SoundRules() {
+        defaults.load(Map.of("minecraft:weather.rain", HIDDEN, "minecraft:weather.rain.above", HIDDEN));
+    }
 
     private final Map<String, Result[]> cache = new LinkedHashMap<>(256, 0.75f, true) {
         @Override
@@ -68,6 +77,9 @@ public final class SoundRules {
         String override = user.find(id);
         if (override == null) {
             override = pack.find(id);
+        }
+        if (override == null) {
+            override = defaults.find(id);
         }
         int colon = id.indexOf(':');
         String namespace = colon < 0 ? "minecraft" : id.substring(0, colon);

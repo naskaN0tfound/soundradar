@@ -101,12 +101,14 @@ public final class SoundRadarClient implements ClientModInitializer {
                         }))));
 
         ScreenEvents.AFTER_INIT.register((client, screen, width, height) -> {
-            if (screen instanceof AccessibilityOptionsScreen) {
+            // The button is a convenience: if another mod's change keeps the mixin from applying, the
+            // screen is simply left alone (the key and /soundradar still open the settings).
+            if (screen instanceof AccessibilityOptionsScreen && screen instanceof OptionsBodyAccess access) {
                 ButtonWidget button = ButtonWidget.builder(Text.translatable("soundradar.options.button"),
                                 pressed -> client.setScreen(new SettingsScreen(screen)))
                         .width(150)
                         .build();
-                ((OptionsBodyAccess) screen).soundradar$addToBody(List.<ClickableWidget>of(button));
+                access.soundradar$addToBody(List.<ClickableWidget>of(button));
             }
         });
     }

@@ -27,8 +27,11 @@ public final class RadarHud implements HudElement {
             return;
         }
         SoundCapture.aim(client, listener);
+        // An offset chosen at a small GUI scale must not push the radar out of a smaller window.
+        float width = context.getScaledWindowWidth();
+        float height = context.getScaledWindowHeight();
         renderer.draw(context, config, SoundRadarClient.engine(), listener, RadarClock.now(client),
-                context.getScaledWindowWidth() / 2f + config.offsetX,
-                context.getScaledWindowHeight() / 2f + config.offsetY);
+                Math.max(0f, Math.min(width, width / 2f + config.offsetX)),
+                Math.max(0f, Math.min(height, height / 2f + config.offsetY)));
     }
 }

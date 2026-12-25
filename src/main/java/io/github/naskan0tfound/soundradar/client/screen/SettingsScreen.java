@@ -82,6 +82,7 @@ public final class SettingsScreen extends Screen {
     private boolean dirty;
     private SoundType colorTarget = SoundType.HOSTILE;
     private ButtonWidget keyButton;
+    private ButtonWidget presetButton;
     private ButtonWidget resetButton;
 
     public SettingsScreen(Screen parent) {
@@ -109,6 +110,7 @@ public final class SettingsScreen extends Screen {
         categoryTypes.clear();
         tabButtons.clear();
         resetArmed = false;
+        capturingKey = false;
 
         int tabWidth = (panelWidth - GAP * (Page.values().length - 1)) / Page.values().length;
         int x = panelX;
@@ -232,11 +234,12 @@ public final class SettingsScreen extends Screen {
     }
 
     private void buildColors() {
-        addRow(cycle("preset", ColorPreset.values(), () -> config.colorPreset, preset -> {
+        presetButton = cycle("preset", ColorPreset.values(), () -> config.colorPreset, preset -> {
             config.setPreset(preset);
             dirty = true;
             rebuildKeepingScroll();
-        }, preset -> Text.translatable("soundradar.preset." + preset.name().toLowerCase(Locale.ROOT))));
+        }, SettingsScreen::presetName);
+        addRow(presetButton);
         addRow(cycle("edit", SoundType.values(), () -> colorTarget, type -> {
             colorTarget = type;
             rebuildKeepingScroll();
@@ -252,6 +255,10 @@ public final class SettingsScreen extends Screen {
             int current = config.rgb(colorTarget);
             int next = (current & ~(0xFF << shift)) | ((int) Math.round(value) << shift);
             config.setCustomColor(colorTarget, next);
+            // Editing a color switches to the custom palette: say so on the palette button.
+            if (presetButton != null) {
+                presetButton.setMessage(cycleLabel("preset", presetName(config.colorPreset)));
+            }
         }, value -> Long.toString(Math.round(value)));
     }
 
@@ -306,6 +313,10 @@ public final class SettingsScreen extends Screen {
     }
 
     // ---------------------------------------------------------------- controls
+
+    private static Text presetName(ColorPreset preset) {
+        return Text.translatable("soundradar.preset." + preset.name().toLowerCase(Locale.ROOT));
+    }
 
     private static Text option(String key) {
         return Text.translatable("soundradar.option." + key);
@@ -384,6 +395,21 @@ public final class SettingsScreen extends Screen {
         @Override
         protected void updateMessage() {
             setMessage(label.copy().append(": " + format.apply(real())));
+        }
+
+        /** The arrow keys move the slider by one step, however fine the slider's own pixel step is. */
+        @Override
+        public boolean keyPressed(KeyInput input) {
+            int code = InputUtil.fromKeyCode(input).getCode();
+            if (active && (code == GLFW.GLFW_KEY_LEFT || code == GLFW.GLFW_KEY_RIGHT)) {
+                double unit = step > 0 ? step : (max - min) / 100.0;
+                double next = real() + (code == GLFW.GLFW_KEY_RIGHT ? unit : -unit);
+                value = (Math.max(min, Math.min(max, next)) - min) / (max - min);
+                applyValue();
+                updateMessage();
+                return true;
+            }
+            return super.keyPressed(input);
         }
 
         @Override

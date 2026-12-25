@@ -9,7 +9,6 @@
     "ClientPlayerInteractionManagerMixin",
     "DrawContextAccessor",
     "EntityTrackingSoundInstanceAccessor",
-    "GameOptionsScreenMixin",
     "SoundSystemMixin"
   ],
   "injectors": {

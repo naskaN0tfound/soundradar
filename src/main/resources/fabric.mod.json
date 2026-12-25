@@ -21,7 +21,8 @@
     ]
   },
   "mixins": [
-    "soundradar.mixins.json"
+    "soundradar.mixins.json",
+    "soundradar.ui.mixins.json"
   ],
   "depends": {
     "fabricloader": ">=0.18.0",
