@@ -138,6 +138,6 @@ public final class RadarRenderer {
         ArcElement element = arcs[usedArcs++];
         element.set(context.pose(), centerX, centerY, radius, thickness, glow, bearing, sweep, taper, rgb,
                 alpha);
-        ((DrawContextAccessor) context).soundradar$getState().submitGuiElement(element);
+        ((DrawContextAccessor) context).soundradar$getState().addGuiElement(element);
     }
 }

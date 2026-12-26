@@ -43,6 +43,13 @@ dump() { # $1 = class list file, $2 = regex, $3 = output
 
 dump "$OUT/mc-classes.txt" '^(net/minecraft/client/(gui|sounds|resources/sounds|input|player|multiplayer|renderer/(RenderPipelines|pipeline|state/gui)|KeyMapping|Camera|DeltaTracker|Minecraft|Options|main)|com/mojang/blaze3d/(pipeline|vertex|platform/InputConstants|systems|textures)|net/minecraft/(resources/Identifier|sounds|server/packs|network/chat/Component|world/phys/(Vec3|BlockHitResult|EntityHitResult)))' "$OUT/mc-api.txt"
 dump "$OUT/fabric-classes.txt" '^net/fabricmc/fabric/api/(client/(rendering|keymapping|keybinding|command|event/lifecycle|screen|gametest)|resource)/' "$OUT/fabric-api.txt"
+# Everything public in the game and in Fabric API, compressed, to look any member up when porting.
+grep -E '^(net/minecraft|com/mojang)/' "$OUT/mc-classes.txt" | grep -v 'package-info' | sed 's/\.class$//' | tr '/' '.' | sort -u > "$OUT/mc-all.list"
+: > "$OUT/mc-api-full.txt"
+xargs -n 200 -a "$OUT/mc-all.list" javap -public -cp "$CP" >> "$OUT/mc-api-full.txt" 2>&1
+gzip -f "$OUT/mc-api-full.txt"
+rm -f "$OUT/mc-all.list" "$OUT/mc-api.txt.list" "$OUT/fabric-api.txt.list"
+
 # Private members too, for the classes the mod's mixins reach into (field and method names matter there).
 : > "$OUT/mc-private.txt"
 for c in net.minecraft.client.gui.GuiGraphicsExtractor net.minecraft.client.Camera \
@@ -50,4 +57,4 @@ for c in net.minecraft.client.gui.GuiGraphicsExtractor net.minecraft.client.Came
          net.minecraft.client.sounds.SoundEngine net.minecraft.client.multiplayer.MultiPlayerGameMode; do
   javap -p -cp "$CP" "$c" >> "$OUT/mc-private.txt" 2>&1
 done
-wc -l "$OUT"/*.txt
+ls -la "$OUT"; wc -l "$OUT"/*.txt
