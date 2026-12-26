@@ -134,7 +134,7 @@ jobs:
           GRADLE_ARGS="-Pmc_target=${{ matrix.target }}"
           if [ "${{ matrix.variant }}" = "sodium-iris" ]; then GRADLE_ARGS="${GRADLE_ARGS} -Pwith_sodium_iris=true"; fi
           ./gradlew ${GRADLE_ARGS} tasks --all --console=plain > ci/all-tasks.txt 2>&1 || true
-          TASK=$(grep -oiE '^runClient[A-Za-z]*Game[A-Za-z]*' ci/all-tasks.txt | head -1)
+          TASK=$(grep -oiE '^[a-z0-9.-]+:runClient[A-Za-z]*Game[A-Za-z]*' ci/all-tasks.txt | head -1)
           echo "task: ${TASK}" > ci/tasks.txt
           grep -iE 'game' ci/all-tasks.txt >> ci/tasks.txt || true
           # Loading the world has a one-minute budget of game ticks, and the game and its server advance
