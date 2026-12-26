@@ -1,0 +1,187 @@
+Starting a Gradle Daemon (subsequent builds will be faster)
+
+> Configure project :fabric-1.21.11
+Fabric Loom: 1.20.2
+
+Cannot remap modifiers because it does not exist in any of the targets [] or their parents.
+Cannot remap lambda$addMainPass$1 because it does not exist in any of the targets [net/minecraft/class_761]
+Cannot remap renderSingleBlock(Lnet/minecraft/world/level/block/state/BlockState;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;IILnet/minecraft/world/level/BlockAndTintGetter;Lnet/minecraft/core/BlockPos;)V because it does not exist in any of the targets [net/minecraft/class_776]
+Cannot remap lambda$init$2 because it does not exist in any of the targets [net/minecraft/class_429]
+Cannot remap push because it does not exist in any of the targets [net/minecraft/class_287]
+Cannot remap lambda$submit$0 because it does not exist in any of the targets [net/minecraft/class_840]
+Cannot remap lambda$tick$1 because it does not exist in any of the targets [net/minecraft/class_4897]
+Cannot remap lambda$addMainPass$1 because it does not exist in any of the targets [net/minecraft/class_761]
+Cannot remap lambda$addParticlesPass$2 because it does not exist in any of the targets [net/minecraft/class_761]
+Cannot remap lambda$addParticlesPass$2 because it does not exist in any of the targets [net/minecraft/class_761]
+Cannot remap lambda$addSkyPass$8 because it does not exist in any of the targets [net/minecraft/class_761]
+Cannot remap lambda$addSkyPass$8 because it does not exist in any of the targets [net/minecraft/class_761]
+Cannot remap lambda$addCloudsPass$3 because it does not exist in any of the targets [net/minecraft/class_761]
+Cannot remap lambda$addCloudsPass$3 because it does not exist in any of the targets [net/minecraft/class_761]
+Cannot remap lambda$addMainPass$1 because it does not exist in any of the targets [net/minecraft/class_761]
+Cannot remap lambda$addWeatherPass$4 because it does not exist in any of the targets [net/minecraft/class_761]
+Cannot remap lambda$addWeatherPass$4 because it does not exist in any of the targets [net/minecraft/class_761]
+Cannot remap sodium$setActive(Z)V because it does not exist in any of the targets [net/minecraft/class_7764]
+Cannot remap lambda$addWeatherPass$4 because it does not exist in any of the targets [net/minecraft/class_761]
+Cannot remap lambda$addMainPass$1 because it does not exist in any of the targets [net/minecraft/class_761]
+Cannot remap lambda$reload$3 because it does not exist in any of the targets [net/minecraft/class_1060]
+Cannot remap iterateVisibleBlockEntities because it does not exist in any of the targets [net/minecraft/class_761]
+Cannot remap lambda$addMainPass$1 because it does not exist in any of the targets [net/minecraft/class_761]
+Cannot remap lambda$addSkyPass$8 because it does not exist in any of the targets [net/minecraft/class_761]
+
+> Task :tasks
+Failed to find class (net/minecraft/server/packs/resources/Resource) to add injected interfaces from mod(s) (fabric-resource-loader-v1)
+
+------------------------------------------------------------
+Tasks runnable from root project 'soundradar'
+------------------------------------------------------------
+
+Build tasks
+-----------
+core:assemble - Assembles the outputs of this project.
+fabric-1.21.11:assemble - Assembles the outputs of this project.
+core:build - Assembles and tests this project.
+fabric-1.21.11:build - Assembles and tests this project.
+core:buildDependents - Assembles and tests this project and all projects that depend on it.
+fabric-1.21.11:buildDependents - Assembles and tests this project and all projects that depend on it.
+core:buildNeeded - Assembles and tests this project and all projects it depends on.
+fabric-1.21.11:buildNeeded - Assembles and tests this project and all projects it depends on.
+core:classes - Assembles main classes.
+fabric-1.21.11:classes - Assembles main classes.
+core:clean - Deletes the build directory.
+fabric-1.21.11:clean - Deletes the build directory.
+fabric-1.21.11:gametestClasses - Assembles gametest classes.
+core:jar - Assembles a jar archive containing the classes of the 'main' feature.
+fabric-1.21.11:jar - Assembles a jar archive containing the classes of the 'main' feature.
+fabric-1.21.11:sourcesJar - Assembles a jar archive containing the main sources.
+core:testClasses - Assembles test classes.
+fabric-1.21.11:testClasses - Assembles test classes.
+
+Build Setup tasks
+-----------------
+init - Initializes a new Gradle build.
+updateDaemonJvm - Generates or updates the Gradle Daemon JVM criteria.
+wrapper - Generates Gradle wrapper files.
+
+Documentation tasks
+-------------------
+core:javadoc - Generates Javadoc API documentation for the 'main' feature.
+fabric-1.21.11:javadoc - Generates Javadoc API documentation for the 'main' feature.
+
+Fabric tasks
+------------
+fabric-1.21.11:acceptGameTestEula
+fabric-1.21.11:configureClientLaunch - Setup the required files to launch the Minecraft client
+fabric-1.21.11:configureLaunch - Setup the required files to launch Minecraft
+fabric-1.21.11:deleteGameTestRunDir
+fabric-1.21.11:downloadAssets - Downloads required game assets for Minecraft.
+fabric-1.21.11:downloadRenderDoc
+fabric-1.21.11:exportClasspath
+fabric-1.21.11:extractRenderDoc
+fabric-1.21.11:generateDLIConfig - Generate the DevLaunchInjector config file
+fabric-1.21.11:generateLog4jConfig - Generate the log4j config file
+fabric-1.21.11:generateRemapClasspath - Generate the remap classpath file
+fabric-1.21.11:genSources - Decompile minecraft using the default decompiler.
+fabric-1.21.11:genSourcesWithCfr - Decompile minecraft using Cfr.
+fabric-1.21.11:genSourcesWithVineflower - Decompile minecraft using Vineflower.
+fabric-1.21.11:microsoftLogin - Logs in to Minecraft with a Microsoft account.
+fabric-1.21.11:microsoftLogout - Removes the stored Microsoft account.
+fabric-1.21.11:migrateClassTweakerMappings - Migrates access widener and class tweaker mappings to a new version.
+fabric-1.21.11:migrateGametestMappings - Migrates source code mappings to a new version.
+fabric-1.21.11:migrateMappings - Migrates source code mappings to a new version.
+fabric-1.21.11:processIncludeJars
+fabric-1.21.11:remapJar - Remaps the built project jar to intermediary mappings.
+fabric-1.21.11:remapSourcesJar - Remaps the default sources jar to intermediary mappings.
+fabric-1.21.11:runClient - Starts the 'client' run configuration
+fabric-1.21.11:runClientGameTest - Starts the 'clientGameTest' run configuration
+fabric-1.21.11:runClientRenderDoc
+fabric-1.21.11:runServer - Starts the 'server' run configuration
+fabric-1.21.11:startRenderDocUI
+
+Help tasks
+----------
+artifactTransforms - Displays the Artifact Transforms that can be executed in root project 'soundradar'.
+core:artifactTransforms - Displays the Artifact Transforms that can be executed in project ':core'.
+fabric-1.21.11:artifactTransforms - Displays the Artifact Transforms that can be executed in project ':fabric-1.21.11'.
+buildEnvironment - Displays all buildscript dependencies declared in root project 'soundradar'.
+core:buildEnvironment - Displays all buildscript dependencies declared in project ':core'.
+fabric-1.21.11:buildEnvironment - Displays all buildscript dependencies declared in project ':fabric-1.21.11'.
+dependencies - Displays all dependencies declared in root project 'soundradar'.
+core:dependencies - Displays all dependencies declared in project ':core'.
+fabric-1.21.11:dependencies - Displays all dependencies declared in project ':fabric-1.21.11'.
+dependencyInsight - Displays the insight into a specific dependency in root project 'soundradar'.
+core:dependencyInsight - Displays the insight into a specific dependency in project ':core'.
+fabric-1.21.11:dependencyInsight - Displays the insight into a specific dependency in project ':fabric-1.21.11'.
+help - Displays a help message.
+core:help - Displays a help message.
+fabric-1.21.11:help - Displays a help message.
+javaToolchains - Displays the detected java toolchains.
+core:javaToolchains - Displays the detected java toolchains.
+fabric-1.21.11:javaToolchains - Displays the detected java toolchains.
+outgoingVariants - Displays the outgoing variants of root project 'soundradar'.
+core:outgoingVariants - Displays the outgoing variants of project ':core'.
+fabric-1.21.11:outgoingVariants - Displays the outgoing variants of project ':fabric-1.21.11'.
+projects - Displays the sub-projects of root project 'soundradar'.
+core:projects - Displays the sub-projects of project ':core'.
+fabric-1.21.11:projects - Displays the sub-projects of project ':fabric-1.21.11'.
+properties - Displays the properties of root project 'soundradar'.
+core:properties - Displays the properties of project ':core'.
+fabric-1.21.11:properties - Displays the properties of project ':fabric-1.21.11'.
+resolvableConfigurations - Displays the configurations that can be resolved in root project 'soundradar'.
+core:resolvableConfigurations - Displays the configurations that can be resolved in project ':core'.
+fabric-1.21.11:resolvableConfigurations - Displays the configurations that can be resolved in project ':fabric-1.21.11'.
+tasks - Displays the tasks runnable from root project 'soundradar' (some of the displayed tasks may belong to subprojects).
+core:tasks - Displays the tasks runnable from project ':core'.
+fabric-1.21.11:tasks - Displays the tasks runnable from project ':fabric-1.21.11'.
+
+IDE tasks
+---------
+fabric-1.21.11:cleanEclipse - Cleans all Eclipse files.
+fabric-1.21.11:eclipse - Generates all Eclipse files.
+fabric-1.21.11:genEclipseRuns - Generates Eclipse run configurations for this project.
+fabric-1.21.11:ideaSyncTask
+fabric-1.21.11:vscode - Generates VSCode launch configurations.
+
+Publishing tasks
+----------------
+fabric-1.21.11:publish - Publishes all publications produced by this project.
+fabric-1.21.11:publishToMavenLocal - Publishes all Maven publications produced by this project to the local Maven cache.
+
+Verification tasks
+------------------
+core:check - Runs all checks.
+fabric-1.21.11:check - Runs all checks.
+core:test - Runs the test suite.
+fabric-1.21.11:test - Runs the test suite.
+fabric-1.21.11:validateAccessWidener - Validate all the rules in the access widener against the Minecraft jar
+
+Other tasks
+-----------
+fabric-1.21.11:cleanEclipseClasspath
+fabric-1.21.11:cleanEclipseJdt
+fabric-1.21.11:cleanEclipseProject
+fabric-1.21.11:compileGametestJava - Compiles gametest Java source.
+core:compileJava - Compiles main Java source.
+fabric-1.21.11:compileJava - Compiles main Java source.
+core:compileTestJava - Compiles test Java source.
+fabric-1.21.11:compileTestJava - Compiles test Java source.
+fabric-1.21.11:eclipseClasspath - Generates the Eclipse classpath file.
+fabric-1.21.11:eclipseJdt - Generates the Eclipse JDT settings file.
+fabric-1.21.11:eclipseProject - Generates the Eclipse project file.
+prepareKotlinBuildScriptModel
+fabric-1.21.11:processGametestResources - Processes gametest resources.
+core:processResources - Processes main resources.
+fabric-1.21.11:processResources - Processes main resources.
+core:processTestResources - Processes test resources.
+fabric-1.21.11:processTestResources - Processes test resources.
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798285462763.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/soundradar/soundradar/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.9.4/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 25s
+1 actionable task: 1 executed

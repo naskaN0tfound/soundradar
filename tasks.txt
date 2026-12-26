@@ -1,0 +1,9 @@
+task: fabric-1.21.11:runClientGameTest
+fabric-1.21.11:gametestClasses - Assembles gametest classes.
+fabric-1.21.11:acceptGameTestEula
+fabric-1.21.11:deleteGameTestRunDir
+fabric-1.21.11:downloadAssets - Downloads required game assets for Minecraft.
+fabric-1.21.11:migrateGametestMappings - Migrates source code mappings to a new version.
+fabric-1.21.11:runClientGameTest - Starts the 'clientGameTest' run configuration
+fabric-1.21.11:compileGametestJava - Compiles gametest Java source.
+fabric-1.21.11:processGametestResources - Processes gametest resources.
