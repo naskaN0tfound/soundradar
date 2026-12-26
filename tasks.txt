@@ -1,0 +1,8 @@
+task: fabric-26:runClientGameTest
+fabric-26:gametestClasses - Assembles gametest classes.
+fabric-26:acceptGameTestEula
+fabric-26:deleteGameTestRunDir
+fabric-26:downloadAssets - Downloads required game assets for Minecraft.
+fabric-26:runClientGameTest - Starts the 'clientGameTest' run configuration
+fabric-26:compileGametestJava - Compiles gametest Java source.
+fabric-26:processGametestResources - Processes gametest resources.

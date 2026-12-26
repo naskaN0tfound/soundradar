@@ -1,0 +1,157 @@
+Starting a Gradle Daemon (subsequent builds will be faster)
+
+> Configure project :fabric-26
+Fabric Loom: 1.20.2
+
+> Task :tasks
+Mod fabric-content-registries-v0 provided javadoc has mapping for net/minecraft/world/level/block/entity/DecoratedPotPatterns, without comment
+
+------------------------------------------------------------
+Tasks runnable from root project 'soundradar'
+------------------------------------------------------------
+
+Build tasks
+-----------
+core:assemble - Assembles the outputs of this project.
+fabric-26:assemble - Assembles the outputs of this project.
+core:build - Assembles and tests this project.
+fabric-26:build - Assembles and tests this project.
+core:buildDependents - Assembles and tests this project and all projects that depend on it.
+fabric-26:buildDependents - Assembles and tests this project and all projects that depend on it.
+core:buildNeeded - Assembles and tests this project and all projects it depends on.
+fabric-26:buildNeeded - Assembles and tests this project and all projects it depends on.
+core:classes - Assembles main classes.
+fabric-26:classes - Assembles main classes.
+core:clean - Deletes the build directory.
+fabric-26:clean - Deletes the build directory.
+fabric-26:gametestClasses - Assembles gametest classes.
+core:jar - Assembles a jar archive containing the classes of the 'main' feature.
+fabric-26:jar - Assembles a jar archive containing the classes of the 'main' feature.
+fabric-26:sourcesJar - Assembles a jar archive containing the main sources.
+core:testClasses - Assembles test classes.
+fabric-26:testClasses - Assembles test classes.
+
+Build Setup tasks
+-----------------
+init - Initializes a new Gradle build.
+updateDaemonJvm - Generates or updates the Gradle Daemon JVM criteria.
+wrapper - Generates Gradle wrapper files.
+
+Documentation tasks
+-------------------
+core:javadoc - Generates Javadoc API documentation for the 'main' feature.
+fabric-26:javadoc - Generates Javadoc API documentation for the 'main' feature.
+
+Fabric tasks
+------------
+fabric-26:acceptGameTestEula
+fabric-26:configureClientLaunch - Setup the required files to launch the Minecraft client
+fabric-26:configureLaunch - Setup the required files to launch Minecraft
+fabric-26:deleteGameTestRunDir
+fabric-26:downloadAssets - Downloads required game assets for Minecraft.
+fabric-26:downloadRenderDoc
+fabric-26:exportClasspath
+fabric-26:extractRenderDoc
+fabric-26:generateDLIConfig - Generate the DevLaunchInjector config file
+fabric-26:generateLog4jConfig - Generate the log4j config file
+fabric-26:genSources - Decompile minecraft using the default decompiler.
+fabric-26:genSourcesWithCfr - Decompile minecraft using Cfr.
+fabric-26:genSourcesWithVineflower - Decompile minecraft using Vineflower.
+fabric-26:microsoftLogin - Logs in to Minecraft with a Microsoft account.
+fabric-26:microsoftLogout - Removes the stored Microsoft account.
+fabric-26:processIncludeJars
+fabric-26:runClient - Starts the 'client' run configuration
+fabric-26:runClientGameTest - Starts the 'clientGameTest' run configuration
+fabric-26:runClientRenderDoc
+fabric-26:runServer - Starts the 'server' run configuration
+fabric-26:startRenderDocUI
+
+Help tasks
+----------
+artifactTransforms - Displays the Artifact Transforms that can be executed in root project 'soundradar'.
+core:artifactTransforms - Displays the Artifact Transforms that can be executed in project ':core'.
+fabric-26:artifactTransforms - Displays the Artifact Transforms that can be executed in project ':fabric-26'.
+buildEnvironment - Displays all buildscript dependencies declared in root project 'soundradar'.
+core:buildEnvironment - Displays all buildscript dependencies declared in project ':core'.
+fabric-26:buildEnvironment - Displays all buildscript dependencies declared in project ':fabric-26'.
+dependencies - Displays all dependencies declared in root project 'soundradar'.
+core:dependencies - Displays all dependencies declared in project ':core'.
+fabric-26:dependencies - Displays all dependencies declared in project ':fabric-26'.
+dependencyInsight - Displays the insight into a specific dependency in root project 'soundradar'.
+core:dependencyInsight - Displays the insight into a specific dependency in project ':core'.
+fabric-26:dependencyInsight - Displays the insight into a specific dependency in project ':fabric-26'.
+help - Displays a help message.
+core:help - Displays a help message.
+fabric-26:help - Displays a help message.
+javaToolchains - Displays the detected java toolchains.
+core:javaToolchains - Displays the detected java toolchains.
+fabric-26:javaToolchains - Displays the detected java toolchains.
+outgoingVariants - Displays the outgoing variants of root project 'soundradar'.
+core:outgoingVariants - Displays the outgoing variants of project ':core'.
+fabric-26:outgoingVariants - Displays the outgoing variants of project ':fabric-26'.
+projects - Displays the sub-projects of root project 'soundradar'.
+core:projects - Displays the sub-projects of project ':core'.
+fabric-26:projects - Displays the sub-projects of project ':fabric-26'.
+properties - Displays the properties of root project 'soundradar'.
+core:properties - Displays the properties of project ':core'.
+fabric-26:properties - Displays the properties of project ':fabric-26'.
+resolvableConfigurations - Displays the configurations that can be resolved in root project 'soundradar'.
+core:resolvableConfigurations - Displays the configurations that can be resolved in project ':core'.
+fabric-26:resolvableConfigurations - Displays the configurations that can be resolved in project ':fabric-26'.
+tasks - Displays the tasks runnable from root project 'soundradar' (some of the displayed tasks may belong to subprojects).
+core:tasks - Displays the tasks runnable from project ':core'.
+fabric-26:tasks - Displays the tasks runnable from project ':fabric-26'.
+
+IDE tasks
+---------
+fabric-26:cleanEclipse - Cleans all Eclipse files.
+fabric-26:eclipse - Generates all Eclipse files.
+fabric-26:genEclipseRuns - Generates Eclipse run configurations for this project.
+fabric-26:ideaSyncTask
+fabric-26:vscode - Generates VSCode launch configurations.
+
+Publishing tasks
+----------------
+fabric-26:publish - Publishes all publications produced by this project.
+fabric-26:publishToMavenLocal - Publishes all Maven publications produced by this project to the local Maven cache.
+
+Verification tasks
+------------------
+core:check - Runs all checks.
+fabric-26:check - Runs all checks.
+core:test - Runs the test suite.
+fabric-26:test - Runs the test suite.
+fabric-26:validateAccessWidener - Validate all the rules in the access widener against the Minecraft jar
+
+Other tasks
+-----------
+fabric-26:cleanEclipseClasspath
+fabric-26:cleanEclipseJdt
+fabric-26:cleanEclipseProject
+fabric-26:compileGametestJava - Compiles gametest Java source.
+core:compileJava - Compiles main Java source.
+fabric-26:compileJava - Compiles main Java source.
+core:compileTestJava - Compiles test Java source.
+fabric-26:compileTestJava - Compiles test Java source.
+fabric-26:eclipseClasspath - Generates the Eclipse classpath file.
+fabric-26:eclipseJdt - Generates the Eclipse JDT settings file.
+fabric-26:eclipseProject - Generates the Eclipse project file.
+prepareKotlinBuildScriptModel
+fabric-26:printCompileClasspath
+fabric-26:processGametestResources - Processes gametest resources.
+core:processResources - Processes main resources.
+fabric-26:processResources - Processes main resources.
+core:processTestResources - Processes test resources.
+fabric-26:processTestResources - Processes test resources.
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798285465456.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/soundradar/soundradar/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.9.4/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 16s
+1 actionable task: 1 executed
