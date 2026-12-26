@@ -1,0 +1,163 @@
+3224:
+2026-12-26 23:43:09
+Full thread dump OpenJDK 64-Bit Server VM (25.0.5.1+2-LTS mixed mode, sharing)
+                 JDK version: OpenJDK Runtime Environment Temurin-25.0.5.1+2 (25.0.5.1+2) (build 25.0.5.1+2-LTS)
+
+Threads class SMR info:
+_java_thread_list=0x00007f1774001e90, length=14, elements={
+0x00007f17c4030900, 0x00007f17c41120d0, 0x00007f17c4113900, 0x00007f17c4115470,
+0x00007f17c4116d90, 0x00007f17c4118610, 0x00007f17c411a410, 0x00007f17c411be00,
+0x00007f17c41a4c10, 0x00007f17c41a7e90, 0x00007f17c58dd470, 0x00007f17c58de440,
+0x00007f17704b9db0, 0x00007f1774000f40
+}
+
+"main" #3 [3225] prio=5 os_prio=0 cpu=8574.94ms elapsed=9.84s tid=0x00007f17c4030900 nid=3225 runnable  [0x00007f17ca7fa000]
+   java.lang.Thread.State: RUNNABLE
+	at java.lang.ClassLoader.defineClass1(java.base@25.0.5.1/Native Method)
+	at java.lang.ClassLoader.defineClass(java.base@25.0.5.1/ClassLoader.java:962)
+	at java.security.SecureClassLoader.defineClass(java.base@25.0.5.1/SecureClassLoader.java:144)
+	at net.fabricmc.loader.impl.launch.knot.KnotClassLoader.defineClassFwd(KnotClassLoader.java:165)
+	at net.fabricmc.loader.impl.launch.knot.KnotClassDelegate.tryLoadClass(KnotClassDelegate.java:369)
+	at net.fabricmc.loader.impl.launch.knot.KnotClassDelegate.loadClass(KnotClassDelegate.java:232)
+	- locked <0x00000007135696d8> (a java.lang.Object)
+	at net.fabricmc.loader.impl.launch.knot.KnotClassLoader.loadClass(KnotClassLoader.java:119)
+	at java.lang.ClassLoader.loadClass(java.base@25.0.5.1/ClassLoader.java:490)
+	at java.lang.ClassLoader.defineClass1(java.base@25.0.5.1/Native Method)
+	at java.lang.ClassLoader.defineClass(java.base@25.0.5.1/ClassLoader.java:962)
+	at java.security.SecureClassLoader.defineClass(java.base@25.0.5.1/SecureClassLoader.java:144)
+	at net.fabricmc.loader.impl.launch.knot.KnotClassLoader.defineClassFwd(KnotClassLoader.java:165)
+	at net.fabricmc.loader.impl.launch.knot.KnotClassDelegate.tryLoadClass(KnotClassDelegate.java:369)
+	at net.fabricmc.loader.impl.launch.knot.KnotClassDelegate.loadClass(KnotClassDelegate.java:232)
+	- locked <0x0000000713547e38> (a java.lang.Object)
+	at net.fabricmc.loader.impl.launch.knot.KnotClassLoader.loadClass(KnotClassLoader.java:119)
+	at java.lang.ClassLoader.loadClass(java.base@25.0.5.1/ClassLoader.java:490)
+	at net.minecraft.util.ExtraCodecs.object2BooleanMap(ExtraCodecs.java:730)
+	at net.minecraft.advancements.criterion.PlayerPredicate.lambda$static$0(PlayerPredicate.java:61)
+	at net.minecraft.advancements.criterion.PlayerPredicate$$Lambda/0x0000000098c9d918.apply(Unknown Source)
+	at com.mojang.serialization.codecs.RecordCodecBuilder.mapCodec(RecordCodecBuilder.java:76)
+	at net.minecraft.advancements.criterion.PlayerPredicate.<clinit>(PlayerPredicate.java:56)
+	at net.minecraft.advancements.criterion.EntitySubPredicates.<clinit>(EntitySubPredicates.java:10)
+	at net.minecraft.core.registries.BuiltInRegistries$$Lambda/0x0000000098442720.run(Unknown Source)
+	at net.minecraft.core.registries.BuiltInRegistries.lambda$internalRegister$1(BuiltInRegistries.java:300)
+	at net.minecraft.core.registries.BuiltInRegistries$$Lambda/0x000000009842f790.get(Unknown Source)
+	at net.minecraft.core.registries.BuiltInRegistries.lambda$createContents$0(BuiltInRegistries.java:315)
+	at net.minecraft.core.registries.BuiltInRegistries$$Lambda/0x0000000098a5a280.accept(Unknown Source)
+	at java.util.LinkedHashMap.forEach(java.base@25.0.5.1/LinkedHashMap.java:987)
+	at net.minecraft.core.registries.BuiltInRegistries.createContents(BuiltInRegistries.java:313)
+	at net.minecraft.server.Bootstrap.redirect$zkh000$fabric-registry-sync-v0$delayRegistryFreeze(Bootstrap.java:561)
+	at net.minecraft.server.Bootstrap.bootStrap(Bootstrap.java:70)
+	at net.minecraft.client.main.Main.main(Main.java:133)
+	at java.lang.invoke.LambdaForm$DMH/0x000000009823c000.invokeStaticInit(java.base@25.0.5.1/LambdaForm$DMH)
+	at java.lang.invoke.LambdaForm$MH/0x0000000098045400.invokeExact_MT(java.base@25.0.5.1/LambdaForm$MH)
+	at net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(MinecraftGameProvider.java:517)
+	at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:72)
+	at net.fabricmc.loader.impl.launch.knot.KnotClient.main(KnotClient.java:23)
+	at java.lang.invoke.LambdaForm$DMH/0x0000000098044c00.invokeStatic(java.base@25.0.5.1/LambdaForm$DMH)
+	at java.lang.invoke.LambdaForm$MH/0x0000000098045400.invokeExact_MT(java.base@25.0.5.1/LambdaForm$MH)
+	at net.fabricmc.devlaunchinjector.Main.main(Main.java:86)
+
+"Reference Handler" #13 [3235] daemon prio=10 os_prio=0 cpu=1.88ms elapsed=9.82s tid=0x00007f17c41120d0 nid=3235 waiting on condition  [0x00007f17a51f6000]
+   java.lang.Thread.State: RUNNABLE
+	at java.lang.ref.Reference.waitForReferencePendingList(java.base@25.0.5.1/Native Method)
+	at java.lang.ref.Reference.processPendingReferences(java.base@25.0.5.1/Reference.java:246)
+	at java.lang.ref.Reference$ReferenceHandler.run(java.base@25.0.5.1/Reference.java:208)
+
+"Finalizer" #14 [3236] daemon prio=8 os_prio=0 cpu=0.16ms elapsed=9.82s tid=0x00007f17c4113900 nid=3236 in Object.wait()  [0x00007f17a4dfe000]
+   java.lang.Thread.State: WAITING (on object monitor)
+	at java.lang.Object.wait0(java.base@25.0.5.1/Native Method)
+	- waiting on <0x0000000706d00b38> (a java.lang.ref.ReferenceQueue$Lock)
+	at java.lang.Object.wait(java.base@25.0.5.1/Object.java:389)
+	at java.lang.Object.wait(java.base@25.0.5.1/Object.java:351)
+	at java.lang.ref.ReferenceQueue.remove0(java.base@25.0.5.1/ReferenceQueue.java:137)
+	at java.lang.ref.ReferenceQueue.remove(java.base@25.0.5.1/ReferenceQueue.java:215)
+	- locked <0x0000000706d00b38> (a java.lang.ref.ReferenceQueue$Lock)
+	at java.lang.ref.Finalizer$FinalizerThread.run(java.base@25.0.5.1/Finalizer.java:165)
+
+"Signal Dispatcher" #15 [3237] daemon prio=9 os_prio=0 cpu=0.33ms elapsed=9.82s tid=0x00007f17c4115470 nid=3237 waiting on condition  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+"Service Thread" #16 [3238] daemon prio=9 os_prio=0 cpu=8.24ms elapsed=9.82s tid=0x00007f17c4116d90 nid=3238 runnable  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+"Monitor Deflation Thread" #17 [3239] daemon prio=9 os_prio=0 cpu=0.56ms elapsed=9.82s tid=0x00007f17c4118610 nid=3239 runnable  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+"C2 CompilerThread0" #18 [3240] daemon prio=9 os_prio=0 cpu=8214.69ms elapsed=9.82s tid=0x00007f17c411a410 nid=3240 runnable  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+   Compiling: 9797       4       net.fabricmc.loader.impl.launch.knot.KnotClassLoader::loadClass (10 bytes)
+
+"C1 CompilerThread0" #20 [3241] daemon prio=9 os_prio=0 cpu=2426.26ms elapsed=9.82s tid=0x00007f17c411be00 nid=3241 waiting on condition  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+   No compile task
+
+"Notification Thread" #21 [3242] daemon prio=9 os_prio=0 cpu=0.09ms elapsed=9.80s tid=0x00007f17c41a4c10 nid=3242 runnable  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+"Common-Cleaner" #22 [3243] daemon prio=8 os_prio=0 cpu=0.30ms elapsed=9.79s tid=0x00007f17c41a7e90 nid=3243 in Object.wait()  [0x00007f17a46fe000]
+   java.lang.Thread.State: TIMED_WAITING (on object monitor)
+	at java.lang.Object.wait0(java.base@25.0.5.1/Native Method)
+	- waiting on <0x0000000706d00bf0> (a java.lang.ref.ReferenceQueue$Lock)
+	at java.lang.Object.wait(java.base@25.0.5.1/Object.java:389)
+	at java.lang.ref.ReferenceQueue.remove0(java.base@25.0.5.1/ReferenceQueue.java:123)
+	at java.lang.ref.ReferenceQueue.remove(java.base@25.0.5.1/ReferenceQueue.java:201)
+	- locked <0x0000000706d00bf0> (a java.lang.ref.ReferenceQueue$Lock)
+	at jdk.internal.ref.CleanerImpl.run(java.base@25.0.5.1/CleanerImpl.java:146)
+	at java.lang.Thread.runWith(java.base@25.0.5.1/Thread.java:1487)
+	at java.lang.Thread.run(java.base@25.0.5.1/Thread.java:1474)
+	at jdk.internal.misc.InnocuousThread.run(java.base@25.0.5.1/InnocuousThread.java:148)
+
+"process reaper" #35 [3255] daemon prio=10 os_prio=0 cpu=4.01ms elapsed=6.33s tid=0x00007f17c58dd470 nid=3255 waiting on condition  [0x00007f17a7a61000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@25.0.5.1/Native Method)
+	- parking to wait for  <0x000000070adfe3e8> (a java.util.concurrent.SynchronousQueue$Transferer)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@25.0.5.1/LockSupport.java:408)
+	at java.util.concurrent.LinkedTransferQueue$DualNode.await(java.base@25.0.5.1/LinkedTransferQueue.java:452)
+	at java.util.concurrent.SynchronousQueue$Transferer.xferLifo(java.base@25.0.5.1/SynchronousQueue.java:194)
+	at java.util.concurrent.SynchronousQueue.xfer(java.base@25.0.5.1/SynchronousQueue.java:235)
+	at java.util.concurrent.SynchronousQueue.poll(java.base@25.0.5.1/SynchronousQueue.java:338)
+	at java.util.concurrent.ThreadPoolExecutor.getTask(java.base@25.0.5.1/ThreadPoolExecutor.java:1015)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(java.base@25.0.5.1/ThreadPoolExecutor.java:1076)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(java.base@25.0.5.1/ThreadPoolExecutor.java:614)
+	at java.lang.Thread.runWith(java.base@25.0.5.1/Thread.java:1487)
+	at java.lang.Thread.run(java.base@25.0.5.1/Thread.java:1474)
+	at jdk.internal.misc.InnocuousThread.run(java.base@25.0.5.1/InnocuousThread.java:148)
+
+"JNA Cleaner" #36 [3256] daemon prio=5 os_prio=0 cpu=0.29ms elapsed=6.32s tid=0x00007f17c58de440 nid=3256 in Object.wait()  [0x00007f17a41fb000]
+   java.lang.Thread.State: TIMED_WAITING (on object monitor)
+	at java.lang.Object.wait0(java.base@25.0.5.1/Native Method)
+	- waiting on <0x00000007094dec60> (a java.lang.ref.ReferenceQueue$Lock)
+	at java.lang.Object.wait(java.base@25.0.5.1/Object.java:389)
+	at java.lang.ref.ReferenceQueue.remove0(java.base@25.0.5.1/ReferenceQueue.java:123)
+	at java.lang.ref.ReferenceQueue.remove(java.base@25.0.5.1/ReferenceQueue.java:201)
+	- locked <0x00000007094dec60> (a java.lang.ref.ReferenceQueue$Lock)
+	at com.sun.jna.internal.Cleaner$CleanerThread.run(Cleaner.java:154)
+
+"C2 CompilerThread1" #19 [3265] daemon prio=9 os_prio=0 cpu=4928.82ms elapsed=5.62s tid=0x00007f17704b9db0 nid=3265 runnable  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+   Compiling: 9798   !   4       net.fabricmc.loader.impl.launch.knot.KnotClassDelegate::loadClass (292 bytes)
+
+"Attach Listener" #37 [3314] daemon prio=9 os_prio=0 cpu=0.34ms elapsed=0.12s tid=0x00007f1774000f40 nid=3314 waiting on condition  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+"GC Thread#3" os_prio=0 cpu=170.44ms elapsed=9.27s tid=0x00007f178c0086e0 nid=3247 runnable  
+
+"GC Thread#2" os_prio=0 cpu=175.70ms elapsed=9.27s tid=0x00007f178c0079a0 nid=3246 runnable  
+
+"GC Thread#1" os_prio=0 cpu=164.85ms elapsed=9.27s tid=0x00007f178c006c60 nid=3245 runnable  
+
+"VM Thread" os_prio=0 cpu=14.68ms elapsed=9.83s tid=0x00007f17c4106580 nid=3234 runnable  
+
+"VM Periodic Task Thread" os_prio=0 cpu=0.16ms elapsed=9.83s tid=0x00007f17c40f6600 nid=3233 waiting on condition  
+
+"G1 Service" os_prio=0 cpu=11.09ms elapsed=9.84s tid=0x00007f17c40e7c80 nid=3230 runnable  
+
+"G1 Refine#0" os_prio=0 cpu=20.33ms elapsed=9.84s tid=0x00007f17c40e6a90 nid=3229 runnable  
+
+"G1 Conc#0" os_prio=0 cpu=437.32ms elapsed=9.84s tid=0x00007f17c40b8d60 nid=3228 runnable  
+
+"G1 Main Marker" os_prio=0 cpu=1.05ms elapsed=9.84s tid=0x00007f17c40b7b90 nid=3227 runnable  
+
+"GC Thread#0" os_prio=0 cpu=149.62ms elapsed=9.84s tid=0x00007f17c409ec70 nid=3226 runnable  
+
+JNI global refs: 17, weak refs: 45
+
