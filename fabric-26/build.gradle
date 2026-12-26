@@ -35,6 +35,7 @@ sourceSets {
 	configureEach {
 		if (name == "gametest") {
 			resources.srcDir "../common/gametest-resources"
+			java.srcDir "versions/${mc_target}/gametest/java"
 		}
 	}
 }

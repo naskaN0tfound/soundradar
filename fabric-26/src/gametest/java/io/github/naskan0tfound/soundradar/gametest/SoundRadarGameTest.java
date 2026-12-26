@@ -56,7 +56,7 @@ public final class SoundRadarGameTest implements FabricClientGameTest {
         context.runOnClient(client -> client.options.menuBackgroundBlurriness().set(0));
         try (TestSingleplayerContext world = context.worldBuilder().create()) {
             context.runOnClient(client -> client.options.menuBackgroundBlurriness().set(blur));
-            world.getClientWorld().waitForChunksRender();
+            world.getClientLevel().waitForChunksRender();
             soundsInTheWorld(context);
             customResourcePackSounds(context);
             ownSoundsAreKeptApart(context);
@@ -70,7 +70,7 @@ public final class SoundRadarGameTest implements FabricClientGameTest {
 
     private static void menuSoundsHaveNoDirection(ClientGameTestContext context) {
         context.runOnClient(client -> {
-            SoundInstance click = SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0f);
+            SoundInstance click = TestCompat.uiClick();
             check(click.isRelative(), "a menu click should be relative to the listener");
             check(click.getAttenuation().ordinal() == SoundCapture.ATTENUATION_NONE,
                     "a menu click should have no attenuation (ATTENUATION_NONE is out of date)");
@@ -160,7 +160,7 @@ public final class SoundRadarGameTest implements FabricClientGameTest {
         // A menu click has no place in the world: it must never reach the radar.
         context.runOnClient(client -> {
             SoundRadarClient.engine().clear();
-            client.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0f));
+            client.getSoundManager().play(TestCompat.uiClick());
         });
         context.waitTicks(3);
         context.runOnClient(client -> check(SoundRadarClient.engine().activeCount() == 0,
@@ -208,9 +208,9 @@ public final class SoundRadarGameTest implements FabricClientGameTest {
             check(sliders.size() == expected, "expected " + expected + " sliders on this page, found " + sliders.size());
             for (AbstractSliderButton slider : sliders) {
                 String before = slider.getMessage().getString();
-                slider.keyPressed(new KeyEvent(InputConstants.KEY_RIGHT, 0, 0));
+                slider.keyPressed(TestCompat.key(InputConstants.KEY_RIGHT));
                 if (before.equals(slider.getMessage().getString())) {
-                    slider.keyPressed(new KeyEvent(InputConstants.KEY_LEFT, 0, 0)); // it was at its maximum
+                    slider.keyPressed(TestCompat.key(InputConstants.KEY_LEFT)); // it was at its maximum
                 }
                 check(!before.equals(slider.getMessage().getString()),
                         "the arrow keys should move the slider '" + before + "'");
@@ -303,10 +303,10 @@ public final class SoundRadarGameTest implements FabricClientGameTest {
     private static void manySoundsAtOnce(ClientGameTestContext context) {
         SoundEvent[] events = {
                 SoundEvents.ZOMBIE_AMBIENT, SoundEvents.SKELETON_AMBIENT,
-                SoundEvents.COW_AMBIENT, SoundEvents.CHEST_OPEN, SoundEvents.WOODEN_DOOR_OPEN,
+                SoundEvents.SHEEP_AMBIENT, SoundEvents.CHEST_OPEN, SoundEvents.WOODEN_DOOR_OPEN,
                 SoundEvents.ARROW_SHOOT, SoundEvents.WATER_AMBIENT, SoundEvents.LAVA_POP,
                 SoundEvents.ITEM_PICKUP, SoundEvents.GENERIC_EAT.value(),
-                SoundEvents.STONE_BREAK, SoundEvents.GRASS_STEP,
+                SoundEvents.ENDERMAN_TELEPORT, SoundEvents.ANVIL_LAND,
         };
         context.runOnClient(client -> {
             SoundRadarClient.config().resetToDefaults();
