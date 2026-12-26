@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.naskan0tfound.soundradar.core.SpatialAndRulesTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-26T11:44:17.198Z" hostname="runnervmee2he" time="0.052">
+  <properties/>
+  <testcase name="verticalSideIgnoresTheCurrentFloor" classname="io.github.naskan0tfound.soundradar.core.SpatialAndRulesTest" time="0.0"/>
+  <testcase name="gainFollowsTheGameAttenuation" classname="io.github.naskan0tfound.soundradar.core.SpatialAndRulesTest" time="0.001"/>
+  <testcase name="volumeModes" classname="io.github.naskan0tfound.soundradar.core.SpatialAndRulesTest" time="0.0"/>
+  <testcase name="bearingsAreClockwiseFromTheCameraHeading" classname="io.github.naskan0tfound.soundradar.core.SpatialAndRulesTest" time="0.0"/>
+  <testcase name="wrapKeepsAnglesInRange" classname="io.github.naskan0tfound.soundradar.core.SpatialAndRulesTest" time="0.0"/>
+  <testcase name="aMisspelledOverrideFallsBackToTheClassifier" classname="io.github.naskan0tfound.soundradar.core.SpatialAndRulesTest" time="0.0"/>
+  <testcase name="resultsAreCachedAndTheCacheIsBounded" classname="io.github.naskan0tfound.soundradar.core.SpatialAndRulesTest" time="0.05"/>
+  <testcase name="overridesBeatTheClassifierAndUserBeatsPack" classname="io.github.naskan0tfound.soundradar.core.SpatialAndRulesTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

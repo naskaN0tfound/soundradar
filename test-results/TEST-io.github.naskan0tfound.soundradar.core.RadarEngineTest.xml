@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.naskan0tfound.soundradar.core.RadarEngineTest" tests="16" skipped="0" failures="0" errors="0" timestamp="2026-12-26T11:44:17.053Z" hostname="runnervmee2he" time="0.114">
+  <properties/>
+  <testcase name="turningTheCameraRotatesTheIndicator" classname="io.github.naskan0tfound.soundradar.core.RadarEngineTest" time="0.004"/>
+  <testcase name="indicatorsFadeInThenOutThenDisappear" classname="io.github.naskan0tfound.soundradar.core.RadarEngineTest" time="0.0"/>
+  <testcase name="disabledCategoriesAndOwnSoundsAreRejected" classname="io.github.naskan0tfound.soundradar.core.RadarEngineTest" time="0.0"/>
+  <testcase name="framesDoNotAllocate" classname="io.github.naskan0tfound.soundradar.core.RadarEngineTest" time="0.098"/>
+  <testcase name="intensityUsesADecibelScale" classname="io.github.naskan0tfound.soundradar.core.RadarEngineTest" time="0.0"/>
+  <testcase name="aSoundBecomesOneIndicatorInTheRightDirection" classname="io.github.naskan0tfound.soundradar.core.RadarEngineTest" time="0.001"/>
+  <testcase name="soundsAboveAndBelowAreMarkedAndKeptApart" classname="io.github.naskan0tfound.soundradar.core.RadarEngineTest" time="0.0"/>
+  <testcase name="overlappingCategoriesAreStackedOutward" classname="io.github.naskan0tfound.soundradar.core.RadarEngineTest" time="0.001"/>
+  <testcase name="aMovingSourceIsFollowedSmoothly" classname="io.github.naskan0tfound.soundradar.core.RadarEngineTest" time="0.002"/>
+  <testcase name="aContinuingSoundLastsUntilItStopsReporting" classname="io.github.naskan0tfound.soundradar.core.RadarEngineTest" time="0.0"/>
+  <testcase name="nearbySoundsOfOneKindMerge" classname="io.github.naskan0tfound.soundradar.core.RadarEngineTest" time="0.001"/>
+  <testcase name="theVisibleCountIsCappedByPriority" classname="io.github.naskan0tfound.soundradar.core.RadarEngineTest" time="0.0"/>
+  <testcase name="aContinuingSoundCanGetQuieter" classname="io.github.naskan0tfound.soundradar.core.RadarEngineTest" time="0.0"/>
+  <testcase name="aRepeatedSoundStaysAlive" classname="io.github.naskan0tfound.soundradar.core.RadarEngineTest" time="0.001"/>
+  <testcase name="silentAndTooQuietSoundsAreRejected" classname="io.github.naskan0tfound.soundradar.core.RadarEngineTest" time="0.0"/>
+  <testcase name="thePoolNeverOverflows" classname="io.github.naskan0tfound.soundradar.core.RadarEngineTest" time="0.005"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
