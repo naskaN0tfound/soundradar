@@ -1,0 +1,192 @@
+### glxinfo -B
+name of display: :99
+display: :99  screen: 0
+direct rendering: Yes
+Extended renderer info (GLX_MESA_query_renderer):
+    Vendor: Mesa (0xffffffff)
+    Device: llvmpipe (LLVM 22.1.2, 256 bits) (0xffffffff)
+    Version: 26.2.4
+    Accelerated: no
+    Video memory: 15700MB
+    Unified memory: yes
+    Preferred profile: core (0x1)
+    Max core profile version: 4.6
+    Max compat profile version: 4.6
+    Max GLES1 profile version: 1.1
+    Max GLES[23] profile version: 3.2
+Memory info (GL_ATI_meminfo):
+    VBO free memory - total: 31 MB, largest block: 31 MB
+    VBO free aux. memory - total: 14335 MB, largest block: 14335 MB
+    Texture free memory - total: 31 MB, largest block: 31 MB
+    Texture free aux. memory - total: 14335 MB, largest block: 14335 MB
+    Renderbuffer free memory - total: 31 MB, largest block: 31 MB
+    Renderbuffer free aux. memory - total: 14335 MB, largest block: 14335 MB
+Memory info (GL_NVX_gpu_memory_info):
+    Dedicated video memory: 1603742 MB
+    Total available memory: 1619443 MB
+    Currently available dedicated video memory: 31 MB
+OpenGL vendor string: Mesa
+OpenGL renderer string: llvmpipe (LLVM 22.1.2, 256 bits)
+OpenGL core profile version string: 4.6 (Core Profile) Mesa 26.2.4-1ubuntu1~26.04.1
+OpenGL core profile shading language version string: 4.60
+### glxinfo -v (visuals)
+80 GLX Visuals
+Visual ID: 21  depth=24  class=TrueColor, type=window,pixmap
+    bufferSize=32 level=0 renderType=rgba doubleBuffer=1 stereo=0
+    rgba: redSize=8 greenSize=8 blueSize=8 alphaSize=8 float=N sRGB=N
+    auxBuffers=0 depthSize=24 stencilSize=8
+    accum: redSize=0 greenSize=0 blueSize=0 alphaSize=0
+    multiSample=0  multiSampleBuffers=0
+    visualCaveat=None
+    Opaque.
+    SwapMethod=Unknown value
+Visual ID: 22  depth=24  class=DirectColor, type=window,pixmap
+    bufferSize=32 level=0 renderType=rgba doubleBuffer=1 stereo=0
+    rgba: redSize=8 greenSize=8 blueSize=8 alphaSize=8 float=N sRGB=N
+    auxBuffers=0 depthSize=24 stencilSize=8
+    accum: redSize=0 greenSize=0 blueSize=0 alphaSize=0
+    multiSample=0  multiSampleBuffers=0
+    visualCaveat=None
+    Opaque.
+    SwapMethod=Unknown value
+Visual ID: 1bf  depth=24  class=TrueColor, type=window,pixmap
+    bufferSize=32 level=0 renderType=rgba doubleBuffer=0 stereo=0
+    rgba: redSize=8 greenSize=8 blueSize=8 alphaSize=8 float=N sRGB=N
+    auxBuffers=0 depthSize=24 stencilSize=8
+    accum: redSize=0 greenSize=0 blueSize=0 alphaSize=0
+    multiSample=0  multiSampleBuffers=0
+    visualCaveat=None
+    Opaque.
+    SwapMethod=Unknown value
+Visual ID: 1c0  depth=24  class=TrueColor, type=window,pixmap
+    bufferSize=32 level=0 renderType=rgba doubleBuffer=0 stereo=0
+    rgba: redSize=8 greenSize=8 blueSize=8 alphaSize=8 float=N sRGB=N
+    auxBuffers=0 depthSize=24 stencilSize=0
+    accum: redSize=0 greenSize=0 blueSize=0 alphaSize=0
+    multiSample=0  multiSampleBuffers=0
+    visualCaveat=None
+    Opaque.
+    SwapMethod=Unknown value
+Visual ID: 1c1  depth=24  class=TrueColor, type=window,pixmap
+    bufferSize=32 level=0 renderType=rgba doubleBuffer=1 stereo=0
+    rgba: redSize=8 greenSize=8 blueSize=8 alphaSize=8 float=N sRGB=N
+sed: couldn't write 28 items to stdout: Broken pipe
+### glxinfo -v (fbconfigs)
+240 GLXFBConfigs:
+FBConfig ID: 43  Visual ID=1bf  depth=24  class=TrueColor, type=window,pixmap,pbuffer
+    bufferSize=32 level=0 renderType=rgba doubleBuffer=0 stereo=0
+    rgba: redSize=8 greenSize=8 blueSize=8 alphaSize=8 float=N sRGB=N
+    auxBuffers=0 depthSize=24 stencilSize=8
+    accum: redSize=0 greenSize=0 blueSize=0 alphaSize=0
+    multiSample=0  multiSampleBuffers=0
+    visualCaveat=None
+    Opaque.
+    SwapMethod=Unknown value
+FBConfig ID: 44  Visual ID=21  depth=24  class=TrueColor, type=window,pixmap,pbuffer
+    bufferSize=32 level=0 renderType=rgba doubleBuffer=1 stereo=0
+    rgba: redSize=8 greenSize=8 blueSize=8 alphaSize=8 float=N sRGB=N
+    auxBuffers=0 depthSize=24 stencilSize=8
+    accum: redSize=0 greenSize=0 blueSize=0 alphaSize=0
+    multiSample=0  multiSampleBuffers=0
+    visualCaveat=None
+    Opaque.
+    SwapMethod=Unknown value
+FBConfig ID: 45  Visual ID=1c0  depth=24  class=TrueColor, type=window,pixmap,pbuffer
+    bufferSize=32 level=0 renderType=rgba doubleBuffer=0 stereo=0
+    rgba: redSize=8 greenSize=8 blueSize=8 alphaSize=8 float=N sRGB=N
+    auxBuffers=0 depthSize=24 stencilSize=0
+    accum: redSize=0 greenSize=0 blueSize=0 alphaSize=0
+    multiSample=0  multiSampleBuffers=0
+    visualCaveat=None
+    Opaque.
+    SwapMethod=Unknown value
+FBConfig ID: 46  Visual ID=1c1  depth=24  class=TrueColor, type=window,pixmap,pbuffer
+    bufferSize=32 level=0 renderType=rgba doubleBuffer=1 stereo=0
+    rgba: redSize=8 greenSize=8 blueSize=8 alphaSize=8 float=N sRGB=N
+    auxBuffers=0 depthSize=24 stencilSize=0
+    accum: redSize=0 greenSize=0 blueSize=0 alphaSize=0
+    multiSample=0  multiSampleBuffers=0
+    visualCaveat=None
+    Opaque.
+    SwapMethod=Unknown value
+FBConfig ID: 47  Visual ID=1c2  depth=24  class=TrueColor, type=window,pixmap,pbuffer
+    bufferSize=32 level=0 renderType=rgba doubleBuffer=0 stereo=0
+    rgba: redSize=8 greenSize=8 blueSize=8 alphaSize=8 float=N sRGB=N
+sed: couldn't write 55 items to stdout: Broken pipe
+### xdpyinfo visuals
+    depth 1, bits_per_pixel 1, scanline_pad 32
+    depth 4, bits_per_pixel 8, scanline_pad 32
+    depth 8, bits_per_pixel 8, scanline_pad 32
+    depth 16, bits_per_pixel 16, scanline_pad 32
+    depth 24, bits_per_pixel 32, scanline_pad 32
+    depth 32, bits_per_pixel 32, scanline_pad 32
+  depths (6):    24, 1, 4, 8, 16, 32
+  depth of root window:    24 planes
+  number of visuals:    100
+  default visual id:  0x21
+  visual:
+    visual id:    0x21
+    class:    TrueColor
+    depth:    24 planes
+    significant bits in color specification:    8 bits
+  visual:
+    visual id:    0x22
+    class:    DirectColor
+    depth:    24 planes
+    significant bits in color specification:    8 bits
+  visual:
+    visual id:    0x1bd
+    class:    TrueColor
+    depth:    24 planes
+    significant bits in color specification:    8 bits
+  visual:
+    visual id:    0x1be
+    class:    TrueColor
+    depth:    24 planes
+    significant bits in color specification:    8 bits
+grep: write error: Broken pipe
+### eglinfo
+MESA-EGL: warning: Not allowed to force software rendering when API explicitly selects a hardware device.
+GBM platform:
+eglinfo: eglInitialize failed
+
+Wayland platform:
+eglinfo: eglInitialize failed
+
+X11 platform:
+EGL API version: 1.5
+EGL vendor string: Mesa Project
+EGL version string: 1.5
+EGL client APIs: OpenGL OpenGL_ES 
+OpenGL core profile vendor: Mesa
+OpenGL core profile renderer: llvmpipe (LLVM 22.1.2, 256 bits)
+OpenGL core profile version: 4.6 (Core Profile) Mesa 26.2.4-1ubuntu1~26.04.1
+OpenGL core profile shading language version: 4.60
+OpenGL compatibility profile vendor: Mesa
+OpenGL compatibility profile renderer: llvmpipe (LLVM 22.1.2, 256 bits)
+OpenGL compatibility profile version: 4.6 (Compatibility Profile) Mesa 26.2.4-1ubuntu1~26.04.1
+OpenGL compatibility profile shading language version: 4.60
+OpenGL ES profile vendor: Mesa
+OpenGL ES profile renderer: llvmpipe (LLVM 22.1.2, 256 bits)
+OpenGL ES profile version: OpenGL ES 3.2 Mesa 26.2.4-1ubuntu1~26.04.1
+OpenGL ES profile shading language version: OpenGL ES GLSL ES 3.20
+
+Surfaceless platform:
+EGL API version: 1.5
+EGL vendor string: Mesa Project
+EGL version string: 1.5
+EGL client APIs: OpenGL OpenGL_ES 
+OpenGL core profile vendor: Mesa
+OpenGL core profile renderer: llvmpipe (LLVM 22.1.2, 256 bits)
+OpenGL core profile version: 4.6 (Core Profile) Mesa 26.2.4-1ubuntu1~26.04.1
+OpenGL core profile shading language version: 4.60
+OpenGL compatibility profile vendor: Mesa
+OpenGL compatibility profile renderer: llvmpipe (LLVM 22.1.2, 256 bits)
+OpenGL compatibility profile version: 4.6 (Compatibility Profile) Mesa 26.2.4-1ubuntu1~26.04.1
+OpenGL compatibility profile shading language version: 4.60
+OpenGL ES profile vendor: Mesa
+OpenGL ES profile renderer: llvmpipe (LLVM 22.1.2, 256 bits)
+### vulkaninfo
+/usr/bin/xvfb-run: 200: vulkaninfo: not found
+### vulkan icd
+ls: cannot access '/usr/share/vulkan/icd.d': No such file or directory
