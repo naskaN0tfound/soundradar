@@ -29,6 +29,7 @@ repositories {
 sourceSets {
 	main {
 		java.srcDir "../core/src/main/java"          // Minecraft-free logic, shared by every version
+		java.srcDir "versions/${mc_target}/java"     // the few classes that differ between Minecraft versions
 		resources.srcDir "../common/resources"       // language file and icons, shared by every version
 	}
 	configureEach {

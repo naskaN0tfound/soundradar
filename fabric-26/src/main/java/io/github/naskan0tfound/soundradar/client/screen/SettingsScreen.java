@@ -1,6 +1,7 @@
 package io.github.naskan0tfound.soundradar.client.screen;
 
 import com.mojang.blaze3d.platform.InputConstants;
+import io.github.naskan0tfound.soundradar.client.Compat;
 import io.github.naskan0tfound.soundradar.client.SoundRadarClient;
 import io.github.naskan0tfound.soundradar.client.hud.RadarRenderer;
 import io.github.naskan0tfound.soundradar.core.ColorPreset;
@@ -26,7 +27,6 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
-import org.lwjgl.glfw.GLFW;
 
 /**
  * The settings menu: a scrolling column of controls on the left, a live radar on the right.
@@ -34,7 +34,7 @@ import org.lwjgl.glfw.GLFW;
  * <p>Controls are laid out in rows of one or two widgets. Only whole rows are shown, and the
  * mouse wheel moves a row at a time, so there is no clipping to get wrong.
  */
-public final class SettingsScreen extends Screen {
+public final class SettingsScreen extends RadarScreen {
     private static final int ROW_HEIGHT = 24;
     private static final int CONTROL_HEIGHT = 20;
     private static final int TOP = 50;
@@ -171,7 +171,7 @@ public final class SettingsScreen extends Screen {
         widget.setX(x);
         widget.setY(y);
         widget.setWidth(width);
-        widget.visible = shown;
+        Compat.setVisible(widget, shown);
     }
 
     private void addRow(AbstractWidget left, AbstractWidget right) {
@@ -223,7 +223,7 @@ public final class SettingsScreen extends Screen {
                         value -> Long.toString(Math.round(value))));
         addRow(Button.builder(Component.translatable("soundradar.move"), button -> {
                     save();
-                    minecraft.setScreen(new PositionScreen(this));
+                    Compat.setScreen(minecraft, new PositionScreen(this));
                 }).bounds(0, 0, 150, CONTROL_HEIGHT).build(),
                 Button.builder(Component.translatable("soundradar.center"), button -> {
                     config.offsetX = 0;
@@ -401,9 +401,9 @@ public final class SettingsScreen extends Screen {
         @Override
         public boolean keyPressed(KeyEvent input) {
             int code = InputConstants.getKey(input).getValue();
-            if (active && (code == GLFW.GLFW_KEY_LEFT || code == GLFW.GLFW_KEY_RIGHT)) {
+            if (active && (code == InputConstants.KEY_LEFT || code == InputConstants.KEY_RIGHT)) {
                 double unit = step > 0 ? step : (max - min) / 100.0;
-                double next = real() + (code == GLFW.GLFW_KEY_RIGHT ? unit : -unit);
+                double next = real() + (code == InputConstants.KEY_RIGHT ? unit : -unit);
                 value = (Math.max(min, Math.min(max, next)) - min) / (max - min);
                 applyValue();
                 updateMessage();
@@ -437,7 +437,7 @@ public final class SettingsScreen extends Screen {
         if (capturingKey) {
             capturingKey = false;
             InputConstants.Key key = InputConstants.getKey(input);
-            if (key.getValue() != GLFW.GLFW_KEY_ESCAPE) {
+            if (key.getValue() != InputConstants.KEY_ESCAPE) {
                 SoundRadarClient.toggleKey().setKey(key);
                 KeyMapping.resetMapping();
                 minecraft.options.save();
@@ -448,11 +448,11 @@ public final class SettingsScreen extends Screen {
             return true;
         }
         int code = InputConstants.getKey(input).getValue();
-        if (code == GLFW.GLFW_KEY_PAGE_DOWN) {
+        if (code == InputConstants.KEY_PAGEDOWN) {
             scrollBy(visibleRows());
             return true;
         }
-        if (code == GLFW.GLFW_KEY_PAGE_UP) {
+        if (code == InputConstants.KEY_PAGEUP) {
             scrollBy(-visibleRows());
             return true;
         }
@@ -502,7 +502,7 @@ public final class SettingsScreen extends Screen {
 
     @Override
     public void onClose() {
-        minecraft.setScreen(parent);
+        Compat.setScreen(minecraft, parent);
     }
 
     @Override
@@ -515,8 +515,8 @@ public final class SettingsScreen extends Screen {
     // ---------------------------------------------------------------- drawing
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor context, int mouseX, int mouseY, float deltaTicks) {
-        super.extractBackground(context, mouseX, mouseY, deltaTicks);
+    protected void background(GuiGraphicsExtractor context, int mouseX, int mouseY, float deltaTicks) {
+        super.background(context, mouseX, mouseY, deltaTicks);
         if (!showPreview) {
             return;
         }
@@ -545,14 +545,14 @@ public final class SettingsScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float deltaTicks) {
-        super.extractRenderState(context, mouseX, mouseY, deltaTicks);
+    protected void content(GuiGraphicsExtractor context, int mouseX, int mouseY, float deltaTicks) {
+        super.content(context, mouseX, mouseY, deltaTicks);
         context.centeredText(font, title, panelX + panelWidth / 2, 8, 0xFFFFFFFF);
 
         // Icons in front of the category toggles.
         for (int i = 0; i < categoryButtons.size(); i++) {
             Button button = categoryButtons.get(i);
-            if (!button.visible || button.getWidth() < 130) {
+            if (!Compat.isVisible(button) || button.getWidth() < 130) {
                 continue;
             }
             SoundType type = categoryTypes.get(i);

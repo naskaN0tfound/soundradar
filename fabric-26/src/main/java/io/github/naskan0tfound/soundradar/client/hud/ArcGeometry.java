@@ -1,19 +1,16 @@
 package io.github.naskan0tfound.soundradar.client.hud;
 
-import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
-import net.minecraft.client.gui.render.TextureSetup;
-import net.minecraft.client.renderer.state.gui.GuiElementRenderState;
-import net.minecraft.client.renderer.RenderPipelines;
 import org.joml.Matrix3x2f;
 import org.joml.Matrix3x2fc;
 
 /**
- * A soft-edged curved band drawn from colored quads, so it stays smooth at every GUI scale and
- * radius. Instances are pooled: the game reads them later in the same frame.
+ * The shape of a soft-edged curved band drawn from colored quads, so it stays smooth at every GUI
+ * scale and radius. Instances are pooled (see {@code ArcElement}): the game reads them later in the
+ * same frame.
  */
-final class ArcElement implements GuiElementRenderState {
+final class ArcGeometry {
     private static final float FEATHER = 0.8f;
     private static final float SEGMENT_DEGREES = 3f;
 
@@ -91,8 +88,7 @@ final class ArcElement implements GuiElementRenderState {
                 .transformMaxBounds(pose);
     }
 
-    @Override
-    public void buildVertices(VertexConsumer vertices) {
+    void buildVertices(VertexConsumer vertices) {
         int segments = Math.max(6, (int) Math.ceil(sweep / SEGMENT_DEGREES));
         float r0 = radius - FEATHER;
         float r1 = radius;
@@ -145,23 +141,7 @@ final class ArcElement implements GuiElementRenderState {
         vertices.addVertexWith2DPose(pose, centerX + sin * r, centerY - cos * r).setColor(color);
     }
 
-    @Override
-    public RenderPipeline pipeline() {
-        return RenderPipelines.GUI;
-    }
-
-    @Override
-    public TextureSetup textureSetup() {
-        return TextureSetup.noTexture();
-    }
-
-    @Override
-    public ScreenRectangle scissorArea() {
-        return null;
-    }
-
-    @Override
-    public ScreenRectangle bounds() {
+    ScreenRectangle bounds() {
         return bounds;
     }
 }

@@ -1,5 +1,6 @@
 package io.github.naskan0tfound.soundradar.client;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import io.github.naskan0tfound.soundradar.client.hud.RadarHud;
 import io.github.naskan0tfound.soundradar.client.screen.SettingsScreen;
 import io.github.naskan0tfound.soundradar.core.ConfigIO;
@@ -26,7 +27,6 @@ import net.minecraft.client.gui.screens.options.AccessibilityOptionsScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.PackType;
-import org.lwjgl.glfw.GLFW;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -77,10 +77,10 @@ public final class SoundRadarClient implements ClientModInitializer {
 
         KeyMapping.Category category = KeyMapping.Category.register(id("general"));
         toggleKey = KeyMappingHelper.registerKeyMapping(
-                new KeyMapping("key.soundradar.toggle", GLFW.GLFW_KEY_H, category));
+                new KeyMapping("key.soundradar.toggle", InputConstants.KEY_H, category));
         // Unbound by default: the accessibility menu and /soundradar both reach the settings.
         settingsKey = KeyMappingHelper.registerKeyMapping(
-                new KeyMapping("key.soundradar.settings", GLFW.GLFW_KEY_UNKNOWN, category));
+                new KeyMapping("key.soundradar.settings", InputConstants.UNKNOWN.getValue(), category));
 
         HudElementRegistry.attachElementAfter(VanillaHudElements.CROSSHAIR, id("radar"), new RadarHud());
         ClientTickEvents.END_CLIENT_TICK.register(SoundRadarClient::tick);
@@ -92,7 +92,7 @@ public final class SoundRadarClient implements ClientModInitializer {
                         .executes(context -> {
                             Minecraft client = context.getSource().getClient();
                             // Deferred so that closing the chat screen does not close ours.
-                            client.schedule(() -> client.setScreen(new SettingsScreen(null)));
+                            client.schedule(() -> Compat.setScreen(client, new SettingsScreen(null)));
                             return 1;
                         })
                         .then(ClientCommands.literal("toggle").executes(context -> {
@@ -105,7 +105,7 @@ public final class SoundRadarClient implements ClientModInitializer {
             // screen is simply left alone (the key and /soundradar still open the settings).
             if (screen instanceof AccessibilityOptionsScreen && screen instanceof OptionsBodyAccess access) {
                 Button button = Button.builder(Component.translatable("soundradar.options.button"),
-                                pressed -> client.setScreen(new SettingsScreen(screen)))
+                                pressed -> Compat.setScreen(client, new SettingsScreen(screen)))
                         .width(150)
                         .build();
                 access.soundradar$addToBody(List.<AbstractWidget>of(button));
@@ -119,8 +119,8 @@ public final class SoundRadarClient implements ClientModInitializer {
             toggle(client);
         }
         while (settingsKey.consumeClick()) {
-            if (client.screen == null) {
-                client.setScreen(new SettingsScreen(null));
+            if (Compat.screen(client) == null) {
+                Compat.setScreen(client, new SettingsScreen(null));
             }
         }
         SoundCapture.tick(client);
@@ -132,7 +132,7 @@ public final class SoundRadarClient implements ClientModInitializer {
             ENGINE.clear();
         }
         saveConfig();
-        client.gui.setOverlayMessage(
+        Compat.overlayMessage(client,
                 Component.translatable(config.enabled ? "soundradar.toggled.on" : "soundradar.toggled.off"), false);
     }
 }

@@ -43,18 +43,8 @@ abstract class ClientPlayerInteractionManagerMixin {
         }
     }
 
+    // Since 26.1 the game has one method for interacting with an entity (it used to have two).
     @WrapMethod(method = "interact")
-    private InteractionResult soundradar$interactEntity(Player player, Entity entity, InteractionHand hand,
-            Operation<InteractionResult> original) {
-        OwnActions.begin();
-        try {
-            return original.call(player, entity, hand);
-        } finally {
-            OwnActions.end();
-        }
-    }
-
-    @WrapMethod(method = "interactAt")
     private InteractionResult soundradar$interactEntityAtLocation(Player player, Entity entity,
             EntityHitResult hit, InteractionHand hand, Operation<InteractionResult> original) {
         OwnActions.begin();

@@ -158,19 +158,7 @@ public final class SoundCapture {
 
     /** The concrete sound file entry, or null if nothing would be heard. */
     private static Sound resolve(Minecraft client, SoundInstance sound) {
-        Sound resolved = sound.getSound();
-        if (resolved == null) {
-            // The game skips this step when audio is unavailable; the radar should still work.
-            if (sound.resolve(client.getSoundManager()) == null) {
-                return null;
-            }
-            resolved = sound.getSound();
-        }
-        if (resolved == null || resolved == SoundManager.EMPTY_SOUND
-                || resolved == SoundManager.INTENTIONALLY_EMPTY_SOUND) {
-            return null;
-        }
-        return resolved;
+        return Compat.resolveSound(client, sound);
     }
 
     private static boolean isFromPlayer(LocalPlayer player, SoundInstance sound) {
@@ -235,7 +223,7 @@ public final class SoundCapture {
 
     /** Points a listener where the player's ears are: the camera. */
     public static void aim(Minecraft client, RadarEngine.Listener listener) {
-        Camera camera = client.gameRenderer.getMainCamera();
+        Camera camera = Compat.camera(client);
         Vec3 pos = ((CameraAccessor) camera).soundradar$getPos();
         listener.set(pos.x, pos.y, pos.z, camera.yRot());
     }

@@ -1,5 +1,7 @@
 package io.github.naskan0tfound.soundradar.gametest;
 
+import com.mojang.blaze3d.platform.InputConstants;
+import io.github.naskan0tfound.soundradar.client.Compat;
 import io.github.naskan0tfound.soundradar.client.RadarClock;
 import io.github.naskan0tfound.soundradar.client.SoundCapture;
 import io.github.naskan0tfound.soundradar.client.SoundRadarClient;
@@ -28,7 +30,6 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import org.lwjgl.glfw.GLFW;
 
 /**
  * Starts the real game with the mod and checks the parts a unit test cannot reach: the sound
@@ -190,7 +191,7 @@ public final class SoundRadarGameTest implements FabricClientGameTest {
         // The test framework does not look inside scrolling lists, so find the button and press it.
         context.runOnClient(client -> {
             String label = Component.translatable("soundradar.options.button").getString();
-            Button button = findButton(client.screen, label);
+            Button button = findButton(Compat.screen(client), label);
             check(button != null, "the accessibility screen should have a SoundRadar button");
             button.onPress(new MouseButtonInfo(0, 0));
         });
@@ -203,13 +204,13 @@ public final class SoundRadarGameTest implements FabricClientGameTest {
     private static void slidersMoveWithTheArrowKeys(ClientGameTestContext context, int expected) {
         context.runOnClient(client -> {
             java.util.List<AbstractSliderButton> sliders = new java.util.ArrayList<>();
-            collectSliders(client.screen, sliders);
+            collectSliders(Compat.screen(client), sliders);
             check(sliders.size() == expected, "expected " + expected + " sliders on this page, found " + sliders.size());
             for (AbstractSliderButton slider : sliders) {
                 String before = slider.getMessage().getString();
-                slider.keyPressed(new KeyEvent(GLFW.GLFW_KEY_RIGHT, 0, 0));
+                slider.keyPressed(new KeyEvent(InputConstants.KEY_RIGHT, 0, 0));
                 if (before.equals(slider.getMessage().getString())) {
-                    slider.keyPressed(new KeyEvent(GLFW.GLFW_KEY_LEFT, 0, 0)); // it was at its maximum
+                    slider.keyPressed(new KeyEvent(InputConstants.KEY_LEFT, 0, 0)); // it was at its maximum
                 }
                 check(!before.equals(slider.getMessage().getString()),
                         "the arrow keys should move the slider '" + before + "'");

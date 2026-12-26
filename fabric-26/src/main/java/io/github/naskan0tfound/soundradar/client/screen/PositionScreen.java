@@ -1,25 +1,27 @@
 package io.github.naskan0tfound.soundradar.client.screen;
 
 import com.mojang.blaze3d.platform.InputConstants;
+import io.github.naskan0tfound.soundradar.client.Compat;
 import io.github.naskan0tfound.soundradar.client.SoundRadarClient;
 import io.github.naskan0tfound.soundradar.core.RadarConfig;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
+import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
-import org.lwjgl.glfw.GLFW;
 
 /**
  * Lets the player place the radar by dragging it over the game. The radar is drawn with the real
  * renderer and live settings; the arrow keys nudge it by a pixel (ten with Shift).
  */
-public final class PositionScreen extends Screen {
+public final class PositionScreen extends RadarScreen {
     private final Screen parent;
     private final RadarConfig config = SoundRadarClient.config();
     private final PreviewRadar preview = new PreviewRadar();
 
+    private boolean leftDown;
     private boolean wasDown;
     private boolean dragging;
     private float grabX;
@@ -45,20 +47,20 @@ public final class PositionScreen extends Screen {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor context, int mouseX, int mouseY, float deltaTicks) {
+    protected void background(GuiGraphicsExtractor context, int mouseX, int mouseY, float deltaTicks) {
         // The world stays sharp: the whole point is to see where the radar will sit over it.
         context.fill(0, 0, width, height, 0x40000000);
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float deltaTicks) {
+    protected void content(GuiGraphicsExtractor context, int mouseX, int mouseY, float deltaTicks) {
         float centerX = width / 2f + config.offsetX;
         float centerY = height / 2f + config.offsetY;
         updateDrag(mouseX, mouseY, centerX, centerY);
         centerX = width / 2f + config.offsetX;
         centerY = height / 2f + config.offsetY;
 
-        super.extractRenderState(context, mouseX, mouseY, deltaTicks);
+        super.content(context, mouseX, mouseY, deltaTicks);
 
         // The crosshair, which the radar normally surrounds, and the middle of the screen.
         int screenCenterX = width / 2;
@@ -79,8 +81,7 @@ public final class PositionScreen extends Screen {
     }
 
     private void updateDrag(int mouseX, int mouseY, float centerX, float centerY) {
-        long window = minecraft.getWindow().handle();
-        boolean down = GLFW.glfwGetMouseButton(window, GLFW.GLFW_MOUSE_BUTTON_LEFT) == GLFW.GLFW_PRESS;
+        boolean down = leftDown;
         if (down && !wasDown) {
             boolean onButton = doneButton.isMouseOver(mouseX, mouseY) || centerButton.isMouseOver(mouseX, mouseY);
             float reach = Math.max(40f, PreviewRadar.extent(config));
@@ -103,17 +104,30 @@ public final class PositionScreen extends Screen {
     }
 
     @Override
+    public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
+        if (event.button() == InputConstants.MOUSE_BUTTON_LEFT) {
+            leftDown = true;
+        }
+        return super.mouseClicked(event, doubleClick);
+    }
+
+    @Override
+    public boolean mouseReleased(MouseButtonEvent event) {
+        if (event.button() == InputConstants.MOUSE_BUTTON_LEFT) {
+            leftDown = false;
+        }
+        return super.mouseReleased(event);
+    }
+
+    @Override
     public boolean keyPressed(KeyEvent input) {
         int code = InputConstants.getKey(input).getValue();
-        long window = minecraft.getWindow().handle();
-        boolean shift = GLFW.glfwGetKey(window, GLFW.GLFW_KEY_LEFT_SHIFT) == GLFW.GLFW_PRESS
-                || GLFW.glfwGetKey(window, GLFW.GLFW_KEY_RIGHT_SHIFT) == GLFW.GLFW_PRESS;
-        int step = shift ? 10 : 1;
+        int step = input.hasShiftDown() ? 10 : 1;
         switch (code) {
-            case GLFW.GLFW_KEY_LEFT -> setOffset(config.offsetX - step, config.offsetY);
-            case GLFW.GLFW_KEY_RIGHT -> setOffset(config.offsetX + step, config.offsetY);
-            case GLFW.GLFW_KEY_UP -> setOffset(config.offsetX, config.offsetY - step);
-            case GLFW.GLFW_KEY_DOWN -> setOffset(config.offsetX, config.offsetY + step);
+            case InputConstants.KEY_LEFT -> setOffset(config.offsetX - step, config.offsetY);
+            case InputConstants.KEY_RIGHT -> setOffset(config.offsetX + step, config.offsetY);
+            case InputConstants.KEY_UP -> setOffset(config.offsetX, config.offsetY - step);
+            case InputConstants.KEY_DOWN -> setOffset(config.offsetX, config.offsetY + step);
             default -> {
                 return super.keyPressed(input);
             }
@@ -125,7 +139,7 @@ public final class PositionScreen extends Screen {
     public void onClose() {
         config.sanitize();
         SoundRadarClient.saveConfig();
-        minecraft.setScreen(parent);
+        Compat.setScreen(minecraft, parent);
     }
 
     @Override

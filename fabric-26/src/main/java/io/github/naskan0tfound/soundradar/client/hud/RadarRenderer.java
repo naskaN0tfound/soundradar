@@ -1,5 +1,6 @@
 package io.github.naskan0tfound.soundradar.client.hud;
 
+import io.github.naskan0tfound.soundradar.client.Compat;
 import io.github.naskan0tfound.soundradar.client.SoundRadarClient;
 import io.github.naskan0tfound.soundradar.core.Indicator;
 import io.github.naskan0tfound.soundradar.core.Placement;
@@ -8,7 +9,6 @@ import io.github.naskan0tfound.soundradar.core.RadarEngine;
 import io.github.naskan0tfound.soundradar.core.SoundType;
 import io.github.naskan0tfound.soundradar.mixin.DrawContextAccessor;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
 import org.joml.Matrix3x2fStack;
 
@@ -47,8 +47,7 @@ public final class RadarRenderer {
         matrices.pushMatrix();
         matrices.translate(x, y);
         matrices.scale(size / TEXTURE, size / TEXTURE);
-        context.blit(RenderPipelines.GUI_TEXTURED, texture, -TEXTURE / 2, -TEXTURE / 2, 0f, 0f, TEXTURE,
-                TEXTURE, TEXTURE, TEXTURE, argb);
+        Compat.blitIcon(context, texture, -TEXTURE / 2, -TEXTURE / 2, TEXTURE, argb);
         matrices.popMatrix();
     }
 
