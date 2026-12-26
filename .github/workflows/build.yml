@@ -4,6 +4,7 @@ on:
   push:
     branches-ignore:
       - 'ci-logs/**'
+      - 'diag/**'
   pull_request:
   workflow_dispatch:
 
