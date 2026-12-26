@@ -70,7 +70,11 @@ dependencies {
 		["runtimeOnly", "gametestRuntimeOnly"].each { name ->
 			if (configurations.names.contains(name)) {
 				add(name, "maven.modrinth:sodium:${target.getProperty('sodium_version')}")
-				add(name, "maven.modrinth:iris:${target.getProperty('iris_version')}")
+				// A target may leave iris_version empty to run the compatibility leg with Sodium alone.
+				def iris = target.getProperty('iris_version', '').trim()
+				if (!iris.isEmpty()) {
+					add(name, "maven.modrinth:iris:${iris}")
+				}
 			}
 		}
 	}

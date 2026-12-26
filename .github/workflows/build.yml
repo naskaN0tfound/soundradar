@@ -139,6 +139,12 @@ jobs:
           LP_NUM_THREADS: '2'
         run: |
           mkdir -p ci
+          # Minecraft 26.3 and later open their window through SDL 3 and ask for an OpenGL visual that
+          # the virtual display's GLX does not offer ("Couldn't find matching GLX visual"). Going through
+          # EGL (still software OpenGL, same Mesa) works and keeps Sodium and Iris on the OpenGL path.
+          case "${{ matrix.target }}" in
+            26.3|26.4) export SDL_VIDEO_FORCE_EGL=1 ;;
+          esac
           GRADLE_ARGS="-Pmc_target=${{ matrix.target }}"
           if [ "${{ matrix.variant }}" = "sodium-iris" ]; then GRADLE_ARGS="${GRADLE_ARGS} -Pwith_sodium_iris=true"; fi
           ./gradlew ${GRADLE_ARGS} tasks --all --console=plain > ci/all-tasks.txt 2>&1 || true
@@ -155,6 +161,12 @@ jobs:
             (
               for n in 1 2 3 4 5 6 7 8; do
                 sleep 20
+                # No graphics backend means the game waits forever on a native message box: stop it now.
+                if grep -q 'Failed to create backend' ci/gametest.log 2>/dev/null && ! grep -q 'Using graphics device' ci/gametest.log 2>/dev/null; then
+                  echo "::error::the game could not create a graphics backend"
+                  pkill -f devlaunchinjector || true
+                  break
+                fi
                 pid=$(jcmd -l | grep -i 'devlaunchinjector' | awk '{print $1}' | head -1 || true)
                 if [ -n "$pid" ]; then
                   jcmd "$pid" Thread.print > "ci/threads-attempt${attempt}-${n}.txt" 2>&1 || true
@@ -180,7 +192,10 @@ jobs:
         shell: bash
         run: |
           grep -E '^\s+- sodium ' ci/gametest.log
-          grep -E '^\s+- iris ' ci/gametest.log
+          # Some targets run with Sodium alone (see the comment in their targets file).
+          if grep -qE '^iris_version=.+' "targets/${{ matrix.target }}.properties"; then
+            grep -E '^\s+- iris ' ci/gametest.log
+          fi
 
       - name: Collect screenshots and game logs
         if: always()
