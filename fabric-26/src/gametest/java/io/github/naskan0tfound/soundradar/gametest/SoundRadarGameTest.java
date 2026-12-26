@@ -39,6 +39,22 @@ import net.minecraft.sounds.SoundSource;
 public final class SoundRadarGameTest implements FabricClientGameTest {
     private static final float BEARING_TOLERANCE = 12f;
 
+    /**
+     * Set by the CI leg that runs 26.1 with Sodium: there, Sodium 0.9.x throws an IllegalStateException
+     * ("Global terrain uniforms have not been updated") from its own terrain code when the test framework
+     * forces an extra world render for a screenshot. Nothing of this mod is in that stack. That leg runs
+     * every other check, and the pictures come from the other legs.
+     */
+    private static final boolean NO_SCREENSHOTS = System.getenv("SOUNDRADAR_NO_SCREENSHOTS") != null;
+
+    private static void shot(ClientGameTestContext context, String name) {
+        if (NO_SCREENSHOTS) {
+            SoundRadarClient.LOGGER.info("[soundradar-test] screenshot '{}' skipped on this leg", name);
+            return;
+        }
+        context.takeScreenshot(name);
+    }
+
     @Override
     public void runTest(ClientGameTestContext context) {
         // Software rendering shares the processor with the integrated server, so keep the game light.
@@ -83,12 +99,12 @@ public final class SoundRadarGameTest implements FabricClientGameTest {
         context.setScreen(() -> new SettingsScreen(null));
         context.waitForScreen(SettingsScreen.class);
         context.waitTicks(40);
-        context.takeScreenshot("settings-general");
+        shot(context, "settings-general");
         slidersMoveWithTheArrowKeys(context, 3);
         for (String tab : new String[] {"appearance", "colors", "sounds"}) {
             context.clickScreenButton("soundradar.tab." + tab);
             context.waitTicks(30);
-            context.takeScreenshot("settings-" + tab);
+            shot(context, "settings-" + tab);
             if (tab.equals("appearance")) {
                 slidersMoveWithTheArrowKeys(context, 6);
             }
@@ -128,7 +144,7 @@ public final class SoundRadarGameTest implements FabricClientGameTest {
             check(behind != null && Math.abs(behind.bearing) > 180f - BEARING_TOLERANCE,
                     "explosion should be behind, was " + (behind == null ? "missing" : behind.bearing));
         });
-        context.takeScreenshot("hud-sounds-around");
+        shot(context, "hud-sounds-around");
 
         // Turning the camera must move the indicators with it.
         context.runOnClient(client -> client.player.setYRot(90f));
@@ -138,7 +154,7 @@ public final class SoundRadarGameTest implements FabricClientGameTest {
             near(lookup(client, SoundType.CHEST), 0f, "chest after turning to face it");
             near(lookup(client, SoundType.HOSTILE), -90f, "zombie after turning");
         });
-        context.takeScreenshot("hud-after-turn");
+        shot(context, "hud-after-turn");
         context.runOnClient(client -> client.player.setYRot(0f));
         context.waitTicks(2);
 
@@ -187,7 +203,7 @@ public final class SoundRadarGameTest implements FabricClientGameTest {
         context.getInput().setCursorPos(427, 200);
         context.getInput().scroll(-30);
         context.waitTicks(5);
-        context.takeScreenshot("accessibility-menu");
+        shot(context, "accessibility-menu");
         // The test framework does not look inside scrolling lists, so find the button and press it.
         context.runOnClient(client -> {
             String label = Component.translatable("soundradar.options.button").getString();
@@ -335,7 +351,7 @@ public final class SoundRadarGameTest implements FabricClientGameTest {
             check(shown > 0 && shown <= SoundRadarClient.config().maxIndicators + 4,
                     "the visible indicators should be capped, was " + shown);
         });
-        context.takeScreenshot("hud-many-sounds");
+        shot(context, "hud-many-sounds");
         context.runOnClient(client -> SoundRadarClient.engine().clear());
     }
 
@@ -359,7 +375,7 @@ public final class SoundRadarGameTest implements FabricClientGameTest {
         context.setScreen(() -> new PositionScreen(null));
         context.waitForScreen(PositionScreen.class);
         context.waitTicks(40);
-        context.takeScreenshot("position-screen");
+        shot(context, "position-screen");
         context.setScreen(() -> null);
         context.runOnClient(client -> SoundRadarClient.config().offsetY = 0);
         context.waitTicks(2);
