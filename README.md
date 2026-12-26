@@ -1,12 +1,12 @@
 # SoundRadar
 
-A client-side Fabric mod for Minecraft Java Edition **1.21.11** that shows what you cannot hear. It is modelled on Fortnite's "Visualize Sound Effects" accessibility feature: curved, colored arcs with a small icon appear around the crosshair, point towards the source of each sound, and fade away again. It is made for deaf and hard-of-hearing players, and it is useful to anyone playing with the sound off.
+A client-side Fabric mod for Minecraft Java Edition (**1.21.11, 26.1, 26.2, 26.3 and 26.4**, see [Supported versions](#supported-versions)) that shows what you cannot hear. It is modelled on Fortnite's "Visualize Sound Effects" accessibility feature: curved, colored arcs with a small icon appear around the crosshair, point towards the source of each sound, and fade away again. It is made for deaf and hard-of-hearing players, and it is useful to anyone playing with the sound off.
 
 ![Sounds around the player: a zombie ahead, a chest on the right, an arrow on the left, an explosion behind, a burp above](docs/screenshots/hud-sounds-around.png)
 
 * Works only on your own computer. Nothing has to be installed on a server, and it never sends anything.
 * Every sound the game plays is read from the game's own sound system, so it sees exactly what you would hear, no more: a sound that is out of earshot, silent, or switched off is not shown.
-* Tested with [Sodium](https://modrinth.com/mod/sodium) and [Iris](https://modrinth.com/mod/iris) installed. It draws through the normal game GUI path only.
+* Tested with [Sodium](https://modrinth.com/mod/sodium) and, where a matching version exists, [Iris](https://modrinth.com/mod/iris) installed. It draws through the normal game GUI path only.
 
 ## What you see
 
@@ -21,11 +21,25 @@ A client-side Fabric mod for Minecraft Java Edition **1.21.11** that shows what 
 
 ![Many sounds at once, kept readable](docs/screenshots/hud-many-sounds.png)
 
+## Supported versions
+
+One jar per Minecraft version, because the game's code changed too much between them for a single jar. Take the one that matches your game (the 26.1 and 26.4 jars carry the patch version they were built against in their file name, and are declared for the whole 26.1.x and 26.4.x line):
+
+| Minecraft | Jar | Fabric API used for the build | Java | Checked on GitHub Actions with the real game |
+|---|---|---|---|---|
+| 1.21.11 | `soundradar-1.0.0+1.21.11.jar` | 0.141.7+1.21.11 | 21+ | plain, and with Sodium 0.8.15 + Iris 1.10.8 |
+| 26.1.x | `soundradar-1.0.0+26.1.2.jar` | 0.155.5+26.1.2 | 25+ | plain (26.1.2), and with Sodium 0.9.4 alone, no Iris (see below) |
+| 26.2 | `soundradar-1.0.0+26.2.jar` | 0.161.2+26.2 | 25+ | plain, and with Sodium 0.9.2 + Iris 1.11.4 |
+| 26.3 | `soundradar-1.0.0+26.3.jar` | 0.170.0+26.3 | 25+ | plain, and with Sodium 0.9.4 + Iris 1.12.3 |
+| 26.4.x | `soundradar-1.0.0+26.4.1.jar` | 0.170.1+26.4.1 | 25+ | plain, and with Sodium 0.9.4 + Iris 1.12.5 (26.4.1) |
+
+Fabric only. There is no Forge or NeoForge build, and nothing older than 1.21.11. Minecraft 26.x needs Java 25, which is a game requirement, not a mod one. The 26.1 and 26.4 jars are built against 26.1.2 and 26.4.1 and declare `~26.1` and `~26.4`, so they should load on the other patch releases of those versions; only 26.1.2 and 26.4.1 were actually started (see *What has and has not been tested*).
+
 ## Installing (players)
 
-1. Install [Fabric Loader](https://fabricmc.net/use/installer/) 0.18 or newer for Minecraft 1.21.11, and the [Fabric API](https://modrinth.com/mod/fabric-api) for 1.21.11.
-2. Put `soundradar-1.0.0.jar` in your `mods` folder. (Build it yourself, or take it from the *Actions* tab of this repository: open the latest green run and download the `soundradar-jar` artifact. The `-sources` jar is not needed.)
-3. Start the game. Java 21 or newer is required, as for Minecraft itself.
+1. Install [Fabric Loader](https://fabricmc.net/use/installer/) 0.18 or newer for your Minecraft version, and the [Fabric API](https://modrinth.com/mod/fabric-api) for that version.
+2. Put the matching jar from the table above in your `mods` folder. (Build it yourself, or take it from the *Actions* tab of this repository: open the latest green run and download the `soundradar-<version>` artifact of your version (e.g. `soundradar-26.4`). The `-sources` jar is not needed.)
+3. Start the game.
 
 ## Using it
 
@@ -110,7 +124,7 @@ The same rules can be written in the `soundOverrides` object of the config file 
 
 ## How it works
 
-* **Hook.** One mixin on `SoundSystem.play(SoundInstance)`, after the game has handled the request. It never changes what is played, and a failure inside the mod is logged once and swallowed instead of reaching the game.
+* **Hook.** One mixin on the game's sound engine `play(SoundInstance)` (`SoundSystem` in the Yarn names used for 1.21.11, `SoundEngine` in the Mojang names of 26.x), after the game has handled the request. It never changes what is played, and a failure inside the mod is logged once and swallowed instead of reaching the game.
 * **What counts as audible.** Only world sounds (not relative, not "no attenuation": menu clicks and music are ignored) whose sound is resolved, and only if the game's own linear distance model gives them a gain above zero at the camera. The attenuation distance comes from the sound's definition and stretches with volumes above 1, as in the game. Silent entities play no sound, so they cannot show up, and sounds the server never sent are never seen.
 * **Direction.** From the camera position and yaw (so it is right in third person and with other camera entities): a bearing in degrees, 0 ahead and positive to the right, plus a vertical side if the source is clearly above or below.
 * **Intensity.** Gain is mapped on a 46 dB range, so a sound at half the distance is visibly brighter. Sensitivity sets the floor.
@@ -127,45 +141,50 @@ The same rules can be written in the `soundOverrides` object of the config file 
 
 ## Building from source
 
-You need a JDK 25 to run Gradle (the Fabric Loom plugin needs it); the mod itself is compiled for Java 21.
+You need a JDK 25 to run Gradle (the Fabric Loom plugin needs it). The 1.21.11 jar is compiled for Java 21, the 26.x jars for Java 25.
 
 ```
 git clone https://github.com/naskaN0tfound/soundradar
 cd soundradar
-./gradlew build            # compiles, runs the unit tests, writes build/libs/soundradar-1.0.0.jar
-./gradlew runClient        # starts Minecraft 1.21.11 with the mod
+./gradlew -Pmc_target=26.4 build     # compiles, tests, writes fabric-26/build/libs/soundradar-1.0.0+26.4.1.jar
+./gradlew -Pmc_target=26.4 runClient # starts Minecraft with the mod
 ```
 
-(`gradlew.bat` on Windows.) Versions are in `gradle.properties`: Minecraft 1.21.11, Yarn `1.21.11+build.6`, Fabric Loader 0.20.1, Fabric API 0.141.7+1.21.11.
+(`gradlew.bat` on Windows.) `mc_target` is one of `1.21.11` (the default), `26.1`, `26.2`, `26.3`, `26.4`. Each target's Minecraft, Fabric API, Sodium and Iris versions are in `targets/<target>.properties`; the Fabric Loader version is in `gradle.properties`. The 1.21.11 module uses Yarn mappings (`1.21.11+build.6`); the 26.x module needs no mappings, because those versions of the game ship with readable names.
 
 ### Tests
 
 ```
-./gradlew test                              # 51 unit tests of the Minecraft-free logic
-./gradlew runClientGameTest                 # starts the real game and checks the integration
-./gradlew runClientGameTest -Pwith_sodium_iris=true   # the same, with Sodium and Iris installed
+./gradlew -Pmc_target=core :core:test                 # 51 unit tests of the Minecraft-free logic
+./gradlew -Pmc_target=26.4 fabric-26:runClientGameTest # starts the real game and checks the integration
+./gradlew -Pmc_target=26.4 fabric-26:runClientGameTest -Pwith_sodium_iris=true   # the same, with Sodium (and Iris if the target names one)
 ```
+
+For 1.21.11 the game test task is `fabric-1.21.11:runClientGameTest`.
 
 The unit tests cover direction maths, attenuation, classification of vanilla sound ids, rule overrides, the config file, the engine (grouping, fading, layers, capacity, no allocations) and the colorblind palettes.
 
 The **client game test** starts Minecraft with the mod, opens each settings tab, presses the accessibility button, loads a world, plays sounds around the player and checks the result: a zombie ahead, a chest on the right, an arrow on the left, an explosion behind, a sound above; indicators following a camera turn; a sound 300 blocks away, a switched-off category, a menu click and the radar being off all staying off the radar; custom resource-pack sounds and the pack's category file; the player's own sounds; a burst of 400 sounds; the toggle key and the command; the arrow keys on every slider; the position screen. It also takes the screenshots in `docs/screenshots/`.
 
-GitHub Actions (`.github/workflows/build.yml`) runs all of this on every push, both plain and with Sodium and Iris. The game runs under a virtual display with software OpenGL and a silent sound device. The workflow retries a game test run once or twice if, and only if, the world fails to load in time, a failure of the test framework itself that is not about this mod; a failed check is never retried.
+GitHub Actions (`.github/workflows/build.yml`) runs all of this for every version on every push, both plain and with Sodium (and Iris). The game runs under a virtual display with software OpenGL and a silent sound device. Minecraft 26.3 and 26.4 open their window through SDL 3 and cannot find a matching GLX visual on that virtual display, so those two legs set `SDL_VIDEO_FORCE_EGL=1` (still software OpenGL). The workflow retries a game test run once or twice if, and only if, the world fails to load in time, a failure of the test framework itself that is not about this mod; a failed check is never retried.
 
 ## What has and has not been tested
 
-Verified, on GitHub Actions with the real game (Java 25, software OpenGL, Minecraft 1.21.11, in the development environment):
+Verified on GitHub Actions with the real game (Java 25, software OpenGL, the development environment), for **each** of 1.21.11, 26.1.2, 26.2, 26.3 and 26.4.1:
 
-* The mod compiles against 1.21.11 with Yarn mappings, all mixins apply, and all unit tests pass.
-* The directions, audibility rules, categories, resource-pack file, own-sound handling, burst, keys, command and screens described above behave as stated.
-* The same run passes with Sodium 0.8.15 and Iris 1.10.8 loaded next to the mod (no shader pack), and the HUD looks the same.
+* The mod compiles, all mixins apply, and all unit tests pass.
+* The directions, audibility rules, categories, resource-pack file, own-sound handling, burst, keys, command and screens described above behave as stated. The HUD screenshots of 26.1, 26.3 and 26.4 look the same as the one at the top.
+* The same test also passes with Sodium installed next to the mod (versions in the table above), and with Iris as well on every version except 26.1 (no shader pack).
 
 **Not tested** (no way to do it here, so treat these as unverified):
 
+* **Minecraft 26.1.0, 26.1.1 and 26.4.0.** The jars are built against 26.1.2 and 26.4.1 and declared for `~26.1` and `~26.4`, but only those two were started. 26.2 and 26.3 are exact.
+* **Iris on 26.1.** The newest Iris for 26.1.2 (1.11.4) does not work with Sodium 0.9.4, and with Sodium 0.9.2 the game test crashed inside Sodium's own terrain code on 26.1.2 (no SoundRadar code in the stack), so 26.1 was checked with Sodium alone. Iris 1.11.4 is also what 26.2 uses together with Sodium 0.9.2, and that combination passes.
 * **A real GPU, a real sound device, and frame rate.** Nothing was measured on real hardware, and no long play session was run.
-* **Iris with a shader pack**, and Sodium or Iris versions other than the two above.
+* **Iris with a shader pack**, and Sodium or Iris versions other than those listed.
+* **Dragging the radar with the mouse** on 26.x: the position screen is opened and drawn, and the arrow keys are checked, but the drag itself is not exercised. On 26.x it follows mouse events instead of polling the mouse button, because the game no longer offers polling.
 * **Moving mobs, minecarts, elytra and jukeboxes** in a real game, and **multiplayer**. The code paths for long sounds and for other players' sounds exist and follow the game's classes, but the game test only plays one-off sounds in a singleplayer world.
-* **The production jar outside the development environment.** The jar is built with remapping, but the game test runs in the development environment; the jar itself has not been launched in a normal launcher. What was checked by reading the built jar: the classes and the mixin targets inside them are remapped to the game's intermediary names (for example the sound hook targets `method_4854` of `class_1140`, and the accessors `field_18712`, `field_5455` and `field_51824`), and both mixin configs and `fabric.mod.json` are in place. Loom 1.20 does this inside the class files, so there is no separate refmap file.
+* **The production jars outside the development environment.** The 1.21.11 jar is built with remapping and the 26.x jars are not remapped, but the game test runs in the development environment; the jars themselves have not been launched in a normal launcher. For 1.21.11 the built jar was read: the classes and mixin targets inside are remapped to the game's intermediary names, and both mixin configs and `fabric.mod.json` are in place.
 * **Languages other than English**; only `en_us.json` is provided.
 * **Mod Menu**: the mod does not integrate with it (use the accessibility screen, the command or the key).
 * **The look compared with Fortnite**, side by side: the design follows Fortnite's visual language, but it was judged only from screenshots.
@@ -179,15 +198,19 @@ Verified, on GitHub Actions with the real game (Java 25, software OpenGL, Minecr
 ## Project layout
 
 ```
-src/main/java/.../core      Minecraft-free logic: direction and attenuation maths, classification,
-                            rules, config, the sound engine. Unit-tested.
-src/main/java/.../client    Game integration: sound capture, keys, HUD, settings and position screens
-src/main/java/.../mixin     The sound hook, the camera and draw accessors, the accessibility button
-src/main/resources          fabric.mod.json, mixin configs, language file, 21 icon textures
-src/test                    Unit tests
-src/gametest                Client game test, used by CI
-tools/generate_icons.py     Draws the icons (Python and Pillow)
-docs/screenshots            Pictures taken by the game test
+core/                      Minecraft-free logic: direction and attenuation maths, classification, rules,
+                           config, the sound engine, and its unit tests. Compiled into every jar.
+common/resources           Shared by all versions: fabric.mod.json parts, language file, 21 icon textures
+common/gametest-resources  Resource pack used by the game tests
+fabric-1.21.11/            Game integration for 1.21.11 (Yarn names): capture, keys, HUD, screens, mixins, game test
+fabric-26/                 Game integration for 26.x (Mojang names), shared by 26.1 to 26.4
+fabric-26/versions/<v>/    The few classes that differ per 26.x version (Compat, ArcElement, RadarHud,
+                           RadarScreen, the game test's TestCompat): the game's drawing and screen API
+                           changed between 26.1, 26.2, 26.3 and 26.4
+targets/<v>.properties     Minecraft, Fabric API, Sodium and Iris versions of each target
+tools/generate_icons.py    Draws the icons (Python and Pillow)
+tools/api-dump.sh          CI helper that lists the game's and Fabric API's public classes for a target
+docs/screenshots           Pictures taken by the game test
 ```
 
 ## License
