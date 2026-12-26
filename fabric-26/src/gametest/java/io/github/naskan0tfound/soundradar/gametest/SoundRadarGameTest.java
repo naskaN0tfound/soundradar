@@ -56,7 +56,7 @@ public final class SoundRadarGameTest implements FabricClientGameTest {
         context.runOnClient(client -> client.options.menuBackgroundBlurriness().set(0));
         try (TestSingleplayerContext world = context.worldBuilder().create()) {
             context.runOnClient(client -> client.options.menuBackgroundBlurriness().set(blur));
-            world.getClientLevel().waitForChunksRender();
+            TestCompat.waitForChunksRender(world);
             soundsInTheWorld(context);
             customResourcePackSounds(context);
             ownSoundsAreKeptApart(context);

@@ -1,5 +1,6 @@
 package io.github.naskan0tfound.soundradar.gametest;
 
+import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.sounds.SoundEvents;
@@ -17,5 +18,10 @@ final class TestCompat {
     /** A key press event with no modifiers. */
     static KeyEvent key(int key) {
         return new KeyEvent(key, 0, 0);
+    }
+
+    /** Waits until the chunks around the player are drawn. */
+    static void waitForChunksRender(TestSingleplayerContext world) {
+        world.getConnection().waitForChunksRender();
     }
 }
