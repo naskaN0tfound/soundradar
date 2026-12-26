@@ -1,0 +1,148 @@
+Starting a Gradle Daemon (subsequent builds will be faster)
+
+> Configure project :fabric-1.21.11
+Fabric Loom: 1.20.2
+
+Cannot remap modifiers because it does not exist in any of the targets [] or their parents.
+
+> Task :core:compileJava
+> Task :core:processResources NO-SOURCE
+> Task :core:classes
+> Task :core:jar
+> Task :core:assemble
+
+> Task :core:compileTestJava
+Note: /home/runner/work/soundradar/soundradar/core/src/test/java/io/github/naskan0tfound/soundradar/core/RadarEngineTest.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :core:processTestResources
+> Task :core:testClasses
+> Task :fabric-1.21.11:compileJava
+> Task :fabric-1.21.11:processResources
+> Task :fabric-1.21.11:classes
+> Task :fabric-1.21.11:jar
+> Task :fabric-1.21.11:processIncludeJars
+
+> Task :core:test
+
+ColorPresetTest > deuteranopiaKeepsEveryGroupApartForDeuteranopes PASSED
+
+ColorPresetTest > tritanopiaKeepsEveryGroupApartForTritanopes PASSED
+
+ColorPresetTest > highContrastKeepsEveryGroupApart PASSED
+
+ColorPresetTest > protanopiaKeepsEveryGroupApartForProtanopes PASSED
+
+ColorPresetTest > defaultLookIsNeverTwoIdenticalColors PASSED
+
+ColorPresetTest > theSimulationItselfCanTellAColorFromItsNeighbour PASSED
+
+ColorPresetTest > everyPresetGivesEveryCategoryAnOpaqueRgbColor PASSED
+
+ConfigTest > badValuesAreRepaired PASSED
+
+ConfigTest > colorblindPresetsSeparateThreatsFromLoot PASSED
+
+ConfigTest > resetKeepsHandWrittenOverrides PASSED
+
+ConfigTest > settingsSurviveARoundTrip PASSED
+
+ConfigTest > aMissingFileIsCreatedWithDefaults PASSED
+
+ConfigTest > rgbParsing PASSED
+
+ConfigTest > aBrokenFileIsKeptAsideAndReplacedByDefaults PASSED
+
+RadarEngineTest > turningTheCameraRotatesTheIndicator PASSED
+
+RadarEngineTest > indicatorsFadeInThenOutThenDisappear PASSED
+
+RadarEngineTest > disabledCategoriesAndOwnSoundsAreRejected PASSED
+
+RadarEngineTest > framesDoNotAllocate PASSED
+
+RadarEngineTest > intensityUsesADecibelScale PASSED
+
+RadarEngineTest > aSoundBecomesOneIndicatorInTheRightDirection PASSED
+
+RadarEngineTest > soundsAboveAndBelowAreMarkedAndKeptApart PASSED
+
+RadarEngineTest > overlappingCategoriesAreStackedOutward PASSED
+
+RadarEngineTest > aMovingSourceIsFollowedSmoothly PASSED
+
+RadarEngineTest > aContinuingSoundLastsUntilItStopsReporting PASSED
+
+RadarEngineTest > nearbySoundsOfOneKindMerge PASSED
+
+RadarEngineTest > theVisibleCountIsCappedByPriority PASSED
+
+RadarEngineTest > aContinuingSoundCanGetQuieter PASSED
+
+RadarEngineTest > aRepeatedSoundStaysAlive PASSED
+
+RadarEngineTest > silentAndTooQuietSoundsAreRejected PASSED
+
+RadarEngineTest > thePoolNeverOverflows PASSED
+
+SoundClassifierTest > containersDoorsAndBlocks PASSED
+
+SoundClassifierTest > liquidsVehiclesAndItems PASSED
+
+SoundClassifierTest > footsteps PASSED
+
+SoundClassifierTest > unknownCustomSoundsUseTheGameCategory PASSED
+
+SoundClassifierTest > everyVanillaSoundHasACategory PASSED
+
+SoundClassifierTest > mobsFollowTheGameCategory PASSED
+
+SoundClassifierTest > customSoundsMatchWholeWords PASSED
+
+SoundClassifierTest > dangers PASSED
+
+SoundClassifierTest > menusAndMusicAreNeverShown PASSED
+
+SoundRulesDefaultsTest > thePlayerCanBringRainBack PASSED
+
+SoundRulesDefaultsTest > aResourcePackCanAlsoOverrideTheDefault PASSED
+
+SoundRulesDefaultsTest > rainSplashesAreHiddenByDefault PASSED
+
+SoundRulesDefaultsTest > thunderIsStillShown PASSED
+
+SpatialAndRulesTest > verticalSideIgnoresTheCurrentFloor PASSED
+
+SpatialAndRulesTest > gainFollowsTheGameAttenuation PASSED
+
+SpatialAndRulesTest > volumeModes PASSED
+
+SpatialAndRulesTest > bearingsAreClockwiseFromTheCameraHeading PASSED
+
+SpatialAndRulesTest > wrapKeepsAnglesInRange PASSED
+
+SpatialAndRulesTest > aMisspelledOverrideFallsBackToTheClassifier PASSED
+
+SpatialAndRulesTest > resultsAreCachedAndTheCacheIsBounded PASSED
+
+SpatialAndRulesTest > overridesBeatTheClassifierAndUserBeatsPack PASSED
+
+> Task :core:check
+> Task :core:build
+> Task :fabric-1.21.11:sourcesJar
+> Task :fabric-1.21.11:compileTestJava NO-SOURCE
+> Task :fabric-1.21.11:processTestResources NO-SOURCE
+> Task :fabric-1.21.11:testClasses UP-TO-DATE
+> Task :fabric-1.21.11:test NO-SOURCE
+> Task :fabric-1.21.11:validateAccessWidener NO-SOURCE
+> Task :fabric-1.21.11:check UP-TO-DATE
+> Task :fabric-1.21.11:remapJar
+> Task :fabric-1.21.11:remapSourcesJar
+> Task :fabric-1.21.11:assemble
+> Task :fabric-1.21.11:build
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1798285451165.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/soundradar/soundradar/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 30s
+12 actionable tasks: 12 executed
