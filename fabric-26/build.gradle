@@ -74,6 +74,13 @@ dependencies {
 	}
 }
 
+// Used by tools/api-dump.sh (CI) to find the game and Fabric API jars of this target.
+tasks.register('printCompileClasspath') {
+	doLast {
+		configurations.compileClasspath.files.each { println "CP: ${it}" }
+	}
+}
+
 processResources {
 	def version = project.version
 	def range = target.getProperty('minecraft_range')

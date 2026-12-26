@@ -18,7 +18,7 @@ import java.util.function.Function;
 import java.util.function.Supplier;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.KeyMapping;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractSliderButton;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Button;
@@ -515,8 +515,8 @@ public final class SettingsScreen extends Screen {
     // ---------------------------------------------------------------- drawing
 
     @Override
-    public void renderBackground(GuiGraphics context, int mouseX, int mouseY, float deltaTicks) {
-        super.renderBackground(context, mouseX, mouseY, deltaTicks);
+    public void extractBackground(GuiGraphicsExtractor context, int mouseX, int mouseY, float deltaTicks) {
+        super.extractBackground(context, mouseX, mouseY, deltaTicks);
         if (!showPreview) {
             return;
         }
@@ -537,7 +537,7 @@ public final class SettingsScreen extends Screen {
         context.fill(centerX, centerY - 4, centerX + 1, centerY + 5, 0xCCFFFFFF);
     }
 
-    private static void frame(GuiGraphics context, int x0, int y0, int x1, int y1, int color) {
+    private static void frame(GuiGraphicsExtractor context, int x0, int y0, int x1, int y1, int color) {
         context.fill(x0, y0, x1, y0 + 1, color);
         context.fill(x0, y1 - 1, x1, y1, color);
         context.fill(x0, y0, x0 + 1, y1, color);
@@ -545,9 +545,9 @@ public final class SettingsScreen extends Screen {
     }
 
     @Override
-    public void render(GuiGraphics context, int mouseX, int mouseY, float deltaTicks) {
-        super.render(context, mouseX, mouseY, deltaTicks);
-        context.drawCenteredString(font, title, panelX + panelWidth / 2, 8, 0xFFFFFFFF);
+    public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float deltaTicks) {
+        super.extractRenderState(context, mouseX, mouseY, deltaTicks);
+        context.centeredText(font, title, panelX + panelWidth / 2, 8, 0xFFFFFFFF);
 
         // Icons in front of the category toggles.
         for (int i = 0; i < categoryButtons.size(); i++) {
@@ -577,13 +577,13 @@ public final class SettingsScreen extends Screen {
         if (showPreview) {
             int x0 = panelX + panelWidth + 18;
             int x1 = width - 10;
-            context.drawCenteredString(font, Component.translatable("soundradar.preview"),
+            context.centeredText(font, Component.translatable("soundradar.preview"),
                     (x0 + x1) / 2, TOP + 2, 0xFFE0E6EE);
             if (!config.enabled) {
-                context.drawCenteredString(font, Component.translatable("soundradar.preview.off"),
+                context.centeredText(font, Component.translatable("soundradar.preview.off"),
                         (x0 + x1) / 2, listBottom - 14, 0xFFFFC857);
             } else {
-                context.drawCenteredString(font, Component.translatable("soundradar.preview.note"),
+                context.centeredText(font, Component.translatable("soundradar.preview.note"),
                         (x0 + x1) / 2, listBottom - 14, 0xFF8892A0);
             }
         }

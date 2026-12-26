@@ -4,7 +4,11 @@
 # decompiler: the output goes to the logs branch next to the build log.
 set -u
 OUT="${1:-ci/api}"
+TARGET="${2:-}"
 mkdir -p "$OUT"
+if [ -n "$TARGET" ]; then
+  ./gradlew -q -Pmc_target="$TARGET" :fabric-26:printCompileClasspath --console=plain 2>/dev/null | grep '^CP: ' | sed 's/^CP: //' > "$OUT/classpath.txt"
+fi
 ROOTS=("$HOME/.gradle" "$PWD/.gradle" "$PWD/fabric-26/.gradle" "$PWD/fabric-1.21.11/.gradle")
 
 find_jars() { # $1 = entry that must be inside the jar
@@ -17,7 +21,11 @@ find_jars() { # $1 = entry that must be inside the jar
 }
 
 MC_JARS=$(find_jars 'net/minecraft/client/Minecraft.class')
-FAB_JARS=$(find_jars 'net/fabricmc/fabric/api/client/rendering/v1/hud/HudElementRegistry.class')
+if [ -s "$OUT/classpath.txt" ]; then
+  FAB_JARS=$(grep 'fabric-api' "$OUT/classpath.txt" | grep -v 'fabric-loader')
+else
+  FAB_JARS=$(find_jars 'net/fabricmc/fabric/api/client/rendering/v1/hud/HudElementRegistry.class')
+fi
 LIB_JARS=$(for root in "${ROOTS[@]}"; do find "$root" -name 'datafixerupper*.jar' -o -name 'brigadier*.jar' -o -name 'jsr305*.jar' -o -name 'fabric-loader-*.jar' 2>/dev/null; done | sort -u)
 echo "minecraft jars:"      >  "$OUT/jars.txt"; echo "$MC_JARS"  >> "$OUT/jars.txt"
 echo "fabric api jars:"     >> "$OUT/jars.txt"; echo "$FAB_JARS" >> "$OUT/jars.txt"
@@ -33,6 +41,13 @@ dump() { # $1 = class list file, $2 = regex, $3 = output
   xargs -n 150 -a "$3.list" javap -public -cp "$CP" >> "$3" 2>&1
 }
 
-dump "$OUT/mc-classes.txt" '^(net/minecraft/client/(gui|sounds|resources/sounds|input|player|multiplayer|renderer/RenderPipelines|KeyMapping|Camera|DeltaTracker|Minecraft|Options|main)|com/mojang/blaze3d/(pipeline|vertex|platform/InputConstants|systems|textures)|net/minecraft/(resources/Identifier|sounds|server/packs|network/chat/Component|world/phys/(Vec3|BlockHitResult|EntityHitResult)))' "$OUT/mc-api.txt"
+dump "$OUT/mc-classes.txt" '^(net/minecraft/client/(gui|sounds|resources/sounds|input|player|multiplayer|renderer/(RenderPipelines|pipeline|state/gui)|KeyMapping|Camera|DeltaTracker|Minecraft|Options|main)|com/mojang/blaze3d/(pipeline|vertex|platform/InputConstants|systems|textures)|net/minecraft/(resources/Identifier|sounds|server/packs|network/chat/Component|world/phys/(Vec3|BlockHitResult|EntityHitResult)))' "$OUT/mc-api.txt"
 dump "$OUT/fabric-classes.txt" '^net/fabricmc/fabric/api/(client/(rendering|keymapping|keybinding|command|event/lifecycle|screen|gametest)|resource)/' "$OUT/fabric-api.txt"
+# Private members too, for the classes the mod's mixins reach into (field and method names matter there).
+: > "$OUT/mc-private.txt"
+for c in net.minecraft.client.gui.GuiGraphicsExtractor net.minecraft.client.Camera \
+         net.minecraft.client.resources.sounds.EntityBoundSoundInstance net.minecraft.client.gui.screens.options.OptionsSubScreen \
+         net.minecraft.client.sounds.SoundEngine net.minecraft.client.multiplayer.MultiPlayerGameMode; do
+  javap -p -cp "$CP" "$c" >> "$OUT/mc-private.txt" 2>&1
+done
 wc -l "$OUT"/*.txt

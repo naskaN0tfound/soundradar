@@ -5,7 +5,7 @@ import io.github.naskan0tfound.soundradar.core.RadarConfig;
 import io.github.naskan0tfound.soundradar.core.RadarEngine;
 import io.github.naskan0tfound.soundradar.core.SoundType;
 import io.github.naskan0tfound.soundradar.core.Spatial;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import org.joml.Matrix3x2fStack;
 
 /**
@@ -83,7 +83,7 @@ final class PreviewRadar {
      * Draws the radar around a point, scaled down if it would not otherwise fit in {@code room}
      * pixels from the center.
      */
-    void draw(GuiGraphics context, RadarConfig live, float centerX, float centerY, float room) {
+    void draw(GuiGraphicsExtractor context, RadarConfig live, float centerX, float centerY, float room) {
         // The real settings, with the radar forced on so that the preview works while it is off.
         // They are borrowed for the length of one draw call, which avoids copying them every frame.
         boolean wasEnabled = live.enabled;
@@ -100,7 +100,7 @@ final class PreviewRadar {
         }
     }
 
-    private void drawShown(GuiGraphics context, float centerX, float centerY, float room) {
+    private void drawShown(GuiGraphicsExtractor context, float centerX, float centerY, float room) {
         double now = now();
         listener.set(0.0, 0.0, 0.0, turning ? (float) (now * TURN_DEGREES_PER_SECOND) : 0f);
         if (nextStep - now > STEP_SECONDS * 3 || now - nextStep > 1.0) {

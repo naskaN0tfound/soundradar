@@ -3,7 +3,7 @@ package io.github.naskan0tfound.soundradar.client.screen;
 import com.mojang.blaze3d.platform.InputConstants;
 import io.github.naskan0tfound.soundradar.client.SoundRadarClient;
 import io.github.naskan0tfound.soundradar.core.RadarConfig;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
@@ -45,20 +45,20 @@ public final class PositionScreen extends Screen {
     }
 
     @Override
-    public void renderBackground(GuiGraphics context, int mouseX, int mouseY, float deltaTicks) {
+    public void extractBackground(GuiGraphicsExtractor context, int mouseX, int mouseY, float deltaTicks) {
         // The world stays sharp: the whole point is to see where the radar will sit over it.
         context.fill(0, 0, width, height, 0x40000000);
     }
 
     @Override
-    public void render(GuiGraphics context, int mouseX, int mouseY, float deltaTicks) {
+    public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float deltaTicks) {
         float centerX = width / 2f + config.offsetX;
         float centerY = height / 2f + config.offsetY;
         updateDrag(mouseX, mouseY, centerX, centerY);
         centerX = width / 2f + config.offsetX;
         centerY = height / 2f + config.offsetY;
 
-        super.render(context, mouseX, mouseY, deltaTicks);
+        super.extractRenderState(context, mouseX, mouseY, deltaTicks);
 
         // The crosshair, which the radar normally surrounds, and the middle of the screen.
         int screenCenterX = width / 2;
@@ -70,10 +70,10 @@ public final class PositionScreen extends Screen {
         context.fill((int) centerX - 2, (int) centerY, (int) centerX + 3, (int) centerY + 1, 0xFFFFC857);
         context.fill((int) centerX, (int) centerY - 2, (int) centerX + 1, (int) centerY + 3, 0xFFFFC857);
 
-        context.drawCenteredString(font, title, width / 2, 10, 0xFFFFFFFF);
-        context.drawCenteredString(font, Component.translatable("soundradar.position.help"), width / 2,
+        context.centeredText(font, title, width / 2, 10, 0xFFFFFFFF);
+        context.centeredText(font, Component.translatable("soundradar.position.help"), width / 2,
                 24, 0xFFE0E6EE);
-        context.drawCenteredString(font,
+        context.centeredText(font,
                 Component.translatable("soundradar.position.offset", config.offsetX, config.offsetY), width / 2, 38,
                 0xFFFFC857);
     }

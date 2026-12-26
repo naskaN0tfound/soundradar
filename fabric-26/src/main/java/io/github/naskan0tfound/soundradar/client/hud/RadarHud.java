@@ -10,7 +10,7 @@ import io.github.naskan0tfound.soundradar.core.RadarEngine;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 
 /** The in-game radar, centered on the crosshair plus the user's offset. */
 public final class RadarHud implements HudElement {
@@ -18,7 +18,7 @@ public final class RadarHud implements HudElement {
     private final RadarEngine.Listener listener = new RadarEngine.Listener();
 
     @Override
-    public void render(GuiGraphics context, DeltaTracker tickCounter) {
+    public void extractRenderState(GuiGraphicsExtractor context, DeltaTracker tickCounter) {
         Minecraft client = Minecraft.getInstance();
         RadarConfig config = SoundRadarClient.config();
         if (!config.enabled || client.player == null || client.options.hideGui

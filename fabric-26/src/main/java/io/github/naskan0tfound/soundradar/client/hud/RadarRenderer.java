@@ -7,7 +7,7 @@ import io.github.naskan0tfound.soundradar.core.RadarConfig;
 import io.github.naskan0tfound.soundradar.core.RadarEngine;
 import io.github.naskan0tfound.soundradar.core.SoundType;
 import io.github.naskan0tfound.soundradar.mixin.DrawContextAccessor;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
 import org.joml.Matrix3x2fStack;
@@ -42,7 +42,7 @@ public final class RadarRenderer {
     }
 
     /** Draws an icon centered on a point with sub-pixel precision. */
-    public static void drawIcon(GuiGraphics context, Identifier texture, float x, float y, float size, int argb) {
+    public static void drawIcon(GuiGraphicsExtractor context, Identifier texture, float x, float y, float size, int argb) {
         Matrix3x2fStack matrices = context.pose();
         matrices.pushMatrix();
         matrices.translate(x, y);
@@ -52,7 +52,7 @@ public final class RadarRenderer {
         matrices.popMatrix();
     }
 
-    public void draw(GuiGraphics context, RadarConfig config, RadarEngine engine, RadarEngine.Listener listener,
+    public void draw(GuiGraphicsExtractor context, RadarConfig config, RadarEngine engine, RadarEngine.Listener listener,
             double now, float centerX, float centerY) {
         engine.update(config, now);
         int count = engine.layout(config, listener, now);
@@ -130,7 +130,7 @@ public final class RadarRenderer {
         return Math.max(0, Math.min(255, (int) (alpha * 255f))) << 24 | rgb;
     }
 
-    private void arc(GuiGraphics context, float centerX, float centerY, float radius, float thickness, float glow,
+    private void arc(GuiGraphicsExtractor context, float centerX, float centerY, float radius, float thickness, float glow,
             float bearing, float sweep, boolean taper, int rgb, float alpha) {
         if (usedArcs >= arcs.length || alpha < 0.004f) {
             return;

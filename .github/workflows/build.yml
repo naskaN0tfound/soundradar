@@ -71,7 +71,7 @@ jobs:
       - name: List the game and Fabric API classes (for porting)
         if: always() && matrix.target != '1.21.11'
         shell: bash
-        run: ./tools/api-dump.sh ci/api 2>&1 | tail -20
+        run: ./tools/api-dump.sh ci/api ${{ matrix.target }} 2>&1 | tail -20
       - uses: actions/upload-artifact@v4
         if: always()
         with:
