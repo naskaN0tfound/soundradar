@@ -28,7 +28,7 @@ One jar per Minecraft version, because the game's code changed too much between 
 | Minecraft | Jar | Fabric API used for the build | Java | Checked on GitHub Actions with the real game |
 |---|---|---|---|---|
 | 1.21.11 | `soundradar-1.0.0+1.21.11.jar` | 0.141.7+1.21.11 | 21+ | plain, and with Sodium 0.8.15 + Iris 1.10.8 |
-| 26.1.x | `soundradar-1.0.0+26.1.2.jar` | 0.155.5+26.1.2 | 25+ | plain (26.1.2), and with Sodium 0.9.4 alone, no Iris (see below) |
+| 26.1.x | `soundradar-1.0.0+26.1.2.jar` | 0.155.5+26.1.2 | 25+ | plain (26.1.2), and with Sodium 0.9.4 alone: no Iris, no screenshots (see below) |
 | 26.2 | `soundradar-1.0.0+26.2.jar` | 0.161.2+26.2 | 25+ | plain, and with Sodium 0.9.2 + Iris 1.11.4 |
 | 26.3 | `soundradar-1.0.0+26.3.jar` | 0.170.0+26.3 | 25+ | plain, and with Sodium 0.9.4 + Iris 1.12.3 |
 | 26.4.x | `soundradar-1.0.0+26.4.1.jar` | 0.170.1+26.4.1 | 25+ | plain, and with Sodium 0.9.4 + Iris 1.12.5 (26.4.1) |
@@ -174,12 +174,12 @@ Verified on GitHub Actions with the real game (Java 25, software OpenGL, the dev
 
 * The mod compiles, all mixins apply, and all unit tests pass.
 * The directions, audibility rules, categories, resource-pack file, own-sound handling, burst, keys, command and screens described above behave as stated. The HUD screenshots of 26.1, 26.3 and 26.4 look the same as the one at the top.
-* The same test also passes with Sodium installed next to the mod (versions in the table above), and with Iris as well on every version except 26.1 (no shader pack).
+* The same test also passes with Sodium installed next to the mod (versions in the table above), and with Iris as well on every version except 26.1 (no shader pack). On 26.1 the Sodium leg ran every check except the nine screenshots (see below).
 
 **Not tested** (no way to do it here, so treat these as unverified):
 
 * **Minecraft 26.1.0, 26.1.1 and 26.4.0.** The jars are built against 26.1.2 and 26.4.1 and declared for `~26.1` and `~26.4`, but only those two were started. 26.2 and 26.3 are exact.
-* **Iris on 26.1.** The newest Iris for 26.1.2 (1.11.4) does not work with Sodium 0.9.4, and with Sodium 0.9.2 the game test crashed inside Sodium's own terrain code on 26.1.2 (no SoundRadar code in the stack), so 26.1 was checked with Sodium alone. Iris 1.11.4 is also what 26.2 uses together with Sodium 0.9.2, and that combination passes.
+* **Iris on 26.1, and screenshots with Sodium on 26.1.** The newest Iris for 26.1.2 (1.11.4) does not work with Sodium 0.9.4, so 26.1 was checked with Sodium alone. With Sodium 0.9.2 and 0.9.4 on 26.1.2 the test framework's extra world render for a screenshot throws `Global terrain uniforms have not been updated` from inside Sodium (no SoundRadar code in the stack), so that one leg skips the screenshots and runs everything else, including drawing the radar on every normal frame. Whether Sodium on 26.1.2 shows the same fault outside the test framework was not checked.
 * **A real GPU, a real sound device, and frame rate.** Nothing was measured on real hardware, and no long play session was run.
 * **Iris with a shader pack**, and Sodium or Iris versions other than those listed.
 * **Dragging the radar with the mouse** on 26.x: the position screen is opened and drawn, and the arrow keys are checked, but the drag itself is not exercised. On 26.x it follows mouse events instead of polling the mouse button, because the game no longer offers polling.
